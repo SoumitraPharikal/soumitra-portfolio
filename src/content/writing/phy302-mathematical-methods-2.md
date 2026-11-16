@@ -2,13 +2,13 @@
 title: "Mathematical Methods II (PHY302)"
 courseCode: "PHY302"
 subject: "Partial Differential Equations, Green's Functions & Complex Analysis"
-date: "Spring 2026 · Semester VI"
+date: "Spring 2027 · Semester VI"
 typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
 pdfPath: "/notes/PHY302_Mathematical_Methods_II.pdf"
-pageCount: 78
+pageCount: 116
 topicsCovered:
   - "Sturm-Liouville self-adjoint eigenvalue problems, generalized Fourier-Legendre series & completeness"
-  - "Fourier and Laplace integral transforms, Parseval theorem & quantum uncertainty relations"
+  - "Fourier and Laplace integral transforms, Dirac delta distributions, and Sokhotski-Plemelj formula"
   - "Classification and characteristic curves of 2nd-order PDEs; separation of variables in cylindrical/spherical systems"
   - "Green's functions for Poisson and Helmholtz equations, method of images & Cauchy residue contour integration"
 featured: true
@@ -17,7 +17,7 @@ order: 7
 
 ## Course Overview
 
-A comprehensive, publication-grade LaTeX compendium for `PHY302: Mathematical Methods II`, covering advanced boundary-value problems, transform theory, operator methods, and distribution theory in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ** across 78 pages of rigorous analytical derivations, worked exam problems, and formula sheets.
+A comprehensive, publication-grade LaTeX compendium for `PHY302: Mathematical Methods II`, covering advanced boundary-value problems, transform theory, operator methods, and distribution theory in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ** across 116 pages of rigorous analytical derivations, worked exam problems, and solved past papers (2024–2026).
 
 ---
 
@@ -118,8 +118,14 @@ $$u(\mathbf{r}) = \int_V G(\mathbf{r}, \mathbf{r}') f(\mathbf{r}')\, dV' + \oint
 6. **Part VI: Integral Equations & Fredholm Theory**
    - Fredholm and Volterra equations of the first and second kinds.
    - Resolvent kernels, Neumann series iteration, and degenerate separable kernels.
+   - Singular integral equations and Hilbert transform pairs.
 
 7. **Part VII: Complex Contour Integration & Branch Cuts**
    - Branch points, branch cuts, and multi-valued Riemann sheet navigation.
    - Keyhole contour integration for algebraic integrals $\int_0^\infty \frac{x^\alpha}{x^2 + \sqrt{2}x + 1} dx$.
    - Infinite series evaluation and binomial summation via residue calculus.
+
+8. **Part VIII: Solved Past Examination Papers & Practice Compendium (2024–2026)**
+   - Complete analytical solutions for mid-semester and end-semester past papers (2024, 2025, 2026) at IISER Berhampur.
+   - In-depth problem analysis: Fourier transform of an integral, circular drumhead Bessel modes, and spherical harmonic Poisson solutions.
+   - Cross-referenced index of examination problems and complete formula sheet.
