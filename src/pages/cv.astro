@@ -4,680 +4,307 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Curriculum Vitae | Soumitra Pharikal"
-  description="Official Academic Curriculum Vitae of Soumitra Pharikal. Education at IISER Berhampur, research internships at ICSP Kolkata and UH Manoa, honors, and technical competencies."
+  description="Curriculum Vitae of Soumitra Pharikal, Integrated BS-MS student in Physical Sciences (minor in Computer Science) at IISER Berhampur."
 >
-  <div class="monograph-container">
-    <!-- Header with Prominent Download Button -->
-    <header class="cv-header reveal-up" style="--stagger-index: 1;">
-      <div class="cv-header-top">
-        <div class="cv-meta-strip">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="meta-index">CURRICULUM VITAE</span>
+  <header class="cv-header">
+    <h1>Curriculum Vitae</h1>
+    <p class="muted">
+      Soumitra Pharikal, Integrated BS-MS Student (3rd Year), Department of Physical Sciences, IISER Berhampur.
+    </p>
+    <p class="inline-links no-print">
+      <a href="/Soumitra_Pharikal_CV.pdf" download>Download CV (PDF)</a>
+      <span class="inline-sep" aria-hidden="true">|</span>
+      <a href="/Soumitra_Pharikal_CV.pdf">Open PDF directly</a>
+      <span class="inline-sep" aria-hidden="true">|</span>
+      <a href="mailto:24123@iiserbpr.ac.in">24123@iiserbpr.ac.in</a>
+    </p>
+  </header>
+
+  <section class="section" aria-labelledby="cv-edu">
+    <h2 id="cv-edu">Education</h2>
+    <ul class="record-list">
+      <li class="record-item">
+        <div class="date-col">2024 - Present</div>
+        <div class="record-body">
+          <h3>Integrated BS-MS Dual Degree</h3>
+          <p>
+            Indian Institute of Science Education and Research (IISER), Berhampur, India. CPI: 8.2/10.
+          </p>
+          <p class="record-meta">
+            Major: Physical Sciences | Minor: Computer Science
+          </p>
+          <p>
+            Selected Coursework: Quantum Mechanics, Classical Mechanics, Electrodynamics, Math Methods, Optics, Fluid Dynamics for Astrophysics, Thermal and Statistical Physics, Computer Architecture and Operating Systems.
+          </p>
         </div>
-        <a
-          href="/Soumitra_Pharikal_CV.pdf"
-          download="Soumitra_Pharikal_CV.pdf"
-          class="editorial-btn primary cv-download-btn"
-        >
-          Download CV (PDF) ↓
-        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cv-exp">
+    <h2 id="cv-exp">Experience</h2>
+    <ul class="record-list">
+      <li class="record-item">
+        <div class="date-col">Jun 2026 - Aug 2026</div>
+        <div class="record-body">
+          <h3>CCD Photometry and Variable Star Study of IC 1369</h3>
+          <p class="record-meta">Indian Centre for Space Physics (ICSP), Kolkata | Summer Research Intern | Guide: Dr. Devendra Bisht</p>
+          <ul>
+            <li>Reduced 814 R-band time-series CCD frames of Galactic open cluster IC 1369 acquired with the 0.61 m VASISTHA telescope at IERCOO, West Bengal.</li>
+            <li>Executed DAOPHOT PSF photometry, Lomb-Scargle periodogram searches, and phase-folding to identify and characterize four candidate variable stars.</li>
+            <li>Constructed the cluster Color-Magnitude Diagram (CMD) and performed PARSEC isochrone fitting to determine cluster age and structural parameters.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">May 2026 - Present</div>
+        <div class="record-body">
+          <h3>ASTRA: Astrodynamics Simulation Toolkit in Rust</h3>
+          <p class="record-meta">Open-Source Research Collaboration (Mentored at IUCAA) | Open-Source Contributor | Mentor: Aman Kumar (IUCAA)</p>
+          <ul>
+            <li>Developing and testing numerical astrodynamics and orbital-mechanics simulation modules in Rust for astronomical propagation workflows.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">Jul 2025 - Aug 2025</div>
+        <div class="record-body">
+          <h3>Intro2Astro Observational Astronomy Research Training</h3>
+          <p class="record-meta">University of Hawai'i at Manoa, USA (Remote) | Astronomy Research Trainee | Guide: Dr. Fei Dai</p>
+          <ul>
+            <li>Analyzed archival TESS, Gaia, and MAST datasets in Python to extract exoplanet transit signatures and radial-velocity trends.</li>
+            <li>Produced phase-folded light curves and time-series diagnostics while automating UNIX/shell data-processing workflows.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">May 2025 - Jul 2025</div>
+        <div class="record-body">
+          <h3>Wavefront Sensing and Adaptive Optics Using Zernike Polynomials</h3>
+          <p class="record-meta">IISER Berhampur | Summer Research Intern | Guide: Dr. Vyas Akondi</p>
+          <ul>
+            <li>Modeled Zernike polynomial behavior under pupil resizing in MATLAB to quantify wavefront errors and optical path distortions across dynamic aperture geometries.</li>
+            <li>Evaluated Zernike coefficient reconstruction accuracy for applications in ophthalmic diagnostics and microscopic imaging.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">May 2025 - Jul 2025</div>
+        <div class="record-body">
+          <h3>Reading Project: Special Theory of Relativity</h3>
+          <p class="record-meta">IISER Berhampur | Student Researcher | Guide: Dr. Sandeep Chatterjee</p>
+          <ul>
+            <li>Derived Lorentz transformations, time dilation, length contraction, and relativistic energy-momentum relations from first principles using four-vectors in Minkowski spacetime.</li>
+            <li>Studied spacetime geometry, invariant intervals, and introductory tensor notation relevant to relativistic mechanics and electrodynamics.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cv-projects">
+    <h2 id="cv-projects">Selected Computational Projects</h2>
+    <ul class="record-list">
+      <li class="record-item">
+        <div class="date-col">Mar 2026 - Aug 2026</div>
+        <div class="record-body">
+          <h3>KERR-GEO: Kerr Geodesic Integration and Numerical Orbital Dynamics</h3>
+          <p class="record-meta">Python, NumPy, SciPy, Interactive Web App</p>
+          <ul>
+            <li>Implemented an 8D canonical Hamiltonian geodesic ray-tracing integrator in Boyer-Lindquist coordinates around spinning Kerr black holes, deployed with an interactive web visualization interface.</li>
+            <li>Validated numerical stability and Carter-constant conservation against 100-digit arbitrary-precision benchmarks.</li>
+          </ul>
+          <p class="record-links">
+            <a href="https://kerr-geodesic-integrator.vercel.app/" rel="noopener noreferrer">[Live Demo]</a>
+            <a href="https://github.com/SoumitraPharikal/Kerr-Geodesic-Integrator" rel="noopener noreferrer">[GitHub]</a>
+          </p>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">Aug 2026 - Nov 2026</div>
+        <div class="record-body">
+          <h3>GW-INFERENCE: Gravitational-Wave Matched Filtering and Bayesian PE</h3>
+          <p class="record-meta">Python, NumPy, SciPy, GWOSC, Interactive Web App</p>
+          <ul>
+            <li>Built a matched-filtering and Whittle-likelihood Bayesian parameter-estimation pipeline using Parseval-conserving Fourier conventions and Welch PSD estimators, paired with a browser-based analysis explorer.</li>
+            <li>Validated posterior recovery on real GWOSC detector strain data (GW150914, GW170817), backed by a 522-test verification suite.</li>
+          </ul>
+          <p class="record-links">
+            <a href="https://gwlab.vercel.app/" rel="noopener noreferrer">[Live Demo]</a>
+            <a href="https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference" rel="noopener noreferrer">[GitHub]</a>
+          </p>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">Feb 2026 - Aug 2026</div>
+        <div class="record-body">
+          <h3>Physics-Informed CT Image Reconstruction and ML Classification</h3>
+          <p class="record-meta">Python, scikit-learn</p>
+          <ul>
+            <li>Built a CT reconstruction pipeline using Shepp-Logan phantoms, Radon transforms, filtered back-projection, and Hounsfield Unit calibration, applying logistic regression to classify synthetic tumor scans.</li>
+          </ul>
+          <p class="record-links">
+            <a href="https://github.com/SoumitraPharikal" rel="noopener noreferrer">[GitHub]</a>
+          </p>
+        </div>
+      </li>
+      <li class="record-item">
+        <div class="date-col">Jun 2025 - Jul 2025</div>
+        <div class="record-body">
+          <h3>Discrete Monte Carlo Simulation of Stochastic Radioactive Decay</h3>
+          <p class="record-meta">Python, NumPy, Matplotlib</p>
+          <ul>
+            <li>Modeled stochastic decay trajectories across initial populations N0 in [10, 10^4] and quantified RMS deviations from the analytical exponential decay law.</li>
+          </ul>
+          <p class="record-links">
+            <a href="https://github.com/SoumitraPharikal" rel="noopener noreferrer">[GitHub]</a>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cv-skills">
+    <h2 id="cv-skills">Technical Skills</h2>
+    <table class="record-table">
+      <tbody>
+        <tr>
+          <th style="width: 14rem;">Programming and Computing</th>
+          <td>Python (NumPy, SciPy, SymPy, Astropy, Photutils, Pandas, Matplotlib, PyTorch, scikit-learn), C/C++, Rust, MATLAB, Bash/UNIX.</td>
+        </tr>
+        <tr>
+          <th>Numerical and Statistical</th>
+          <td>Bayesian Inference (MCMC), Matched Filtering, Spectral Analysis (FFT, Welch PSD, Lomb-Scargle), Bootstrap Resampling, Hamiltonian ODE Integration, Monte Carlo Sampling.</td>
+        </tr>
+        <tr>
+          <th>Astronomy and Tools</th>
+          <td>IRAF, DS9, DAOPHOT, BASE-9, Git/GitHub, LaTeX (Overleaf, TikZ), Jupyter.</td>
+        </tr>
+        <tr>
+          <th>Languages</th>
+          <td>English (Proficient), Hindi (Proficient), Bengali (Native), French (Elementary).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="cv-conferences">
+    <h2 id="cv-conferences">Conferences, Schools, and Workshops</h2>
+    <table class="record-table">
+      <tbody>
+        <tr>
+          <td class="date-col" style="width: 11.5rem;">Dec 2026</td>
+          <td><strong>Radio Astronomy Winter School (RAWS 2026)</strong>, IUCAA and NCRA-TIFR, Pune. Selected participant covering radio astronomy fundamentals, interferometry, and observational techniques.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Oct 2026</td>
+          <td><strong>Testing Aspects of General Relativity-V (TAGR-V)</strong>. Research talks on gravitational-wave physics and strong-field tests of general relativity.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td><strong>Sagan Summer Workshop 2025</strong>, Online. Exoplanet science lectures and observational data-analysis sessions.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td><strong>UC Berkeley REYES STEM Programme</strong>, Online. Particle and nuclear physics modules, plus a wave-optics simulation project under Dr. Koustav Dey (Missouri S&amp;T).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="cv-awards">
+    <h2 id="cv-awards">Awards and Achievements</h2>
+    <table class="record-table">
+      <tbody>
+        <tr>
+          <td class="date-col" style="width: 11.5rem;">2026</td>
+          <td>Institute Rank 1, NGPE 2026, IISER Berhampur merit list, conducted by IAPT.</td>
+        </tr>
+        <tr>
+          <td class="date-col">2022</td>
+          <td>INAO 2022 Qualifier (Stage 2 of IOAA), Top 256 nationwide in IOQA 2021-22 (IAPT).</td>
+        </tr>
+        <tr>
+          <td class="date-col">2020</td>
+          <td>PRMO 2019-20 Qualifier, Top 300 across Classes 8-12 (MTA(I)).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="cv-outreach">
+    <h2 id="cv-outreach">Academic Outreach and Leadership</h2>
+    <ul>
+      <li><strong>Core Member, NAXATRA</strong> (Astronomy Club, IISER Berhampur, Apr 2025 - Present): organize campus telescope observation sessions and undergraduate astronomy outreach.</li>
+      <li><strong>Organizer, INVENIO 2026</strong> (Annual Science Fest, IISER Berhampur, Sep 2026): coordinated guest talks, Remote Sensing workshop, and panel logistics.</li>
+      <li><strong>Campus Coordinator, Mimamsa 2026</strong>: represented IISER Berhampur in the national-level science competition (Top 20 nationwide).</li>
+      <li><strong>Coordinator, Pixophiles</strong> (Photography Club, IISER Berhampur, Jan 2025 - Oct 2026): coordinated activities and initiatives of the institute photography club.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cv-refs">
+    <h2 id="cv-refs">References</h2>
+    <div class="refs-grid">
+      <div>
+        <p><strong>Dr. Sandeep Chatterjee</strong></p>
+        <p class="muted">
+          Associate Professor, Dept. of Physical Sciences<br />
+          IISER Berhampur, Odisha, India<br />
+          <a href="mailto:sandeep@iiserbpr.ac.in">sandeep@iiserbpr.ac.in</a>
+        </p>
       </div>
-
-      <div class="cv-identity-block hairline-bottom">
-        <div class="cv-identity-header">
-          <img
-            src="/logos/iiserbpr.png"
-            onerror="this.onerror=null; this.src='/logos/iiserbpr-crest.svg';"
-            alt="IISER Berhampur Emblem"
-            class="cv-inst-emblem"
-            width="48"
-            height="48"
-            loading="lazy"
-          />
-          <div>
-            <h1 class="cv-name">Soumitra Pharikal</h1>
-            <p class="cv-subline mono">
-              BS-MS Dual Degree Student (Physics Major · Computational and Data Sciences Minor)<br />
-              Department of Physical Sciences, IISER Berhampur, Permanent Campus, Laudigam, Konisi, Ganjam, Odisha 760003, India
-            </p>
-          </div>
-        </div>
-        <div class="cv-contact-strip mono">
-          <span>EMAIL: <a href="mailto:24123@iiserbpr.ac.in">24123@iiserbpr.ac.in</a></span>
-          <span>·</span>
-          <span>ORCID: <a href="https://orcid.org/0009-0001-8670-0352" target="_blank" rel="noopener noreferrer">0009-0001-8670-0352 ↗</a></span>
-          <span>·</span>
-          <span>GITHUB: <a href="https://github.com/SoumitraPharikal" target="_blank" rel="noopener noreferrer">github.com/SoumitraPharikal</a></span>
-          <span>·</span>
-          <span>LINKEDIN: <a href="https://www.linkedin.com/in/soumitra-pharikal" target="_blank" rel="noopener noreferrer">in/soumitra-pharikal</a></span>
-        </div>
+      <div>
+        <p><strong>Dr. Devendra Bisht</strong></p>
+        <p class="muted">
+          Assistant Professor, School of Allied Sciences<br />
+          Graphic Era Hill University, Uttarakhand, India<br />
+          <a href="mailto:devendrabisht@gehu.ac.in">devendrabisht@gehu.ac.in</a>
+        </p>
       </div>
-    </header>
-
-    <!-- CV Content Sections -->
-    <div class="cv-content-flow">
-      <!-- 1. EDUCATION -->
-      <section class="cv-section reveal-up" style="--stagger-index: 2;">
-        <h2 class="cv-section-title mono text-gold">01 // EDUCATION</h2>
-        <div class="cv-entries-list">
-          <!-- IISER Berhampur -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-institution">Indian Institute of Science Education and Research (IISER) Berhampur</h3>
-                <p class="cv-degree">BS-MS Dual Degree (Physics Major · Computational and Data Sciences Minor)</p>
-              </div>
-              <div class="cv-date-col mono">
-                <span class="cv-period">SEP 2024 – MAY 2029</span>
-                <span class="cv-grade text-gold">CPI: 8.15 / 10.0</span>
-              </div>
-            </div>
-            <p class="cv-notes text-secondary">
-              Institute of National Importance under Ministry of Education, Government of India. Coursework in Advanced Classical Mechanics, Quantum Mechanics I, Thermal Physics, Mathematical Methods, and Data Structures.
-            </p>
-          </div>
-
-          <!-- Puna International School -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-institution">Puna International School, Gandhinagar / Ahmedabad</h3>
-                <p class="cv-degree">Higher Secondary School Certificate (Class XII, CBSE)</p>
-              </div>
-              <div class="cv-date-col mono">
-                <span class="cv-period">COMPLETED 2023</span>
-                <span class="cv-grade">Score: 85.0%</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- DPS Ahmedabad -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-institution">Delhi Public School, Bopal, Ahmedabad</h3>
-                <p class="cv-degree">Secondary School Examination (Class X, CBSE)</p>
-              </div>
-              <div class="cv-date-col mono">
-                <span class="cv-period">COMPLETED 2021</span>
-                <span class="cv-grade text-gold">Score: 96.2%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. HONORS & SCHOLASTIC ACHIEVEMENTS -->
-      <section class="cv-section reveal-up" style="--stagger-index: 3;">
-        <h2 class="cv-section-title mono text-gold">02 // HONORS &amp; SCHOLASTIC MERIT</h2>
-        <div class="cv-awards-table hairline-box spotlight-card mono">
-          <div class="award-row">
-            <span class="award-year text-secondary">2026</span>
-            <div class="award-info">
-              <strong class="award-name text-primary">National Graduate Physics Examination (NGPE 2026)</strong>
-              <span class="award-sub text-secondary">Rank 1 on the Institute-Wide Merit List at IISER Berhampur (Conducted by IAPT India)</span>
-            </div>
-          </div>
-          <div class="award-row">
-            <span class="award-year text-secondary">2022</span>
-            <div class="award-info">
-              <strong class="award-name text-primary">Indian National Astronomy Olympiad (INAO 2022)</strong>
-              <span class="award-sub text-secondary">Qualified for Stage 2 (IOAA selection); placed among Top 256 students nationwide in IOQA 2021–22</span>
-            </div>
-          </div>
-          <div class="award-row">
-            <span class="award-year text-secondary">2019 – 2020</span>
-            <div class="award-info">
-              <strong class="award-name text-primary">Pre-Regional Mathematical Olympiad (PRMO)</strong>
-              <span class="award-sub text-secondary">Qualified Stage 1 of International Mathematical Olympiad selection; Top 300 nationwide across Classes 8–12</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. RESEARCH APPOINTMENTS -->
-      <section class="cv-section reveal-up" style="--stagger-index: 4;">
-        <h2 class="cv-section-title mono text-gold">03 // RESEARCH APPOINTMENTS &amp; INTERNSHIPS</h2>
-        <div class="cv-entries-list">
-          <!-- ICSP Kolkata -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Observational Astronomy Research Intern</h3>
-                <p class="cv-inst">Indian Centre for Space Physics (ICSP), Kolkata · Advisor: <strong>Dr. Devendra Bisht</strong></p>
-              </div>
-              <span class="cv-period mono text-secondary">JUN 2026 – AUG 2026</span>
-            </div>
-            <ul class="cv-bullets text-secondary">
-              <li>Reduced and calibrated 814 time-series CCD image frames of Galactic open cluster IC 1369.</li>
-              <li>Performed DAOPHOT crowded-field PSF and aperture photometry, correcting for local sky background.</li>
-              <li>Executed Generalized Lomb-Scargle periodograms, detecting and characterizing four candidate variable stars (FAP &lt; 10⁻⁶).</li>
-              <li>Constructed cluster Color-Magnitude Diagrams (CMD) and fitted PARSEC isochrone grids to estimate cluster age and distance.</li>
-            </ul>
-          </div>
-
-          <!-- UH Manoa -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Astronomy Research Trainee (Intro2Astro)</h3>
-                <p class="cv-inst">University of Hawaiʻi at Mānoa (Remote) · Program Lead: <strong>Dr. Fei Dai</strong></p>
-              </div>
-              <span class="cv-period mono text-secondary">JUL 2025 – AUG 2025</span>
-            </div>
-            <ul class="cv-bullets text-secondary">
-              <li>Completed an 8-week research training program analyzing real observation data from TESS, Gaia DR3, and MAST archives.</li>
-              <li>Detrended light curves using Python Lightkurve, extracted transit signatures, and calculated exoplanetary radii and orbital periods.</li>
-              <li>Remotely attended the 2025 Caltech Sagan Summer Workshop on exoplanet demographics and atmosphere characterization.</li>
-            </ul>
-          </div>
-
-          <!-- IISER Berhampur Wavefront Optics -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Summer Research Intern (Wavefront Sensing &amp; Optics)</h3>
-                <p class="cv-inst">Department of Physical Sciences, IISER Berhampur · Advisor: <strong>Dr. Vyas Akondi</strong></p>
-              </div>
-              <span class="cv-period mono text-secondary">MAY 2025 – JUL 2025</span>
-            </div>
-            <ul class="cv-bullets text-secondary">
-              <li>Modeled exit-pupil optical wavefront aberrations using orthogonal circular Zernike polynomials.</li>
-              <li>Built MATLAB simulations to quantify modal cross-coupling when scaling pupil apertures between ophthalmic and microscopic setups.</li>
-            </ul>
-          </div>
-
-          <!-- Reading Project: Special Relativity -->
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Mentored Reading Project (Special Theory of Relativity)</h3>
-                <p class="cv-inst">Department of Physical Sciences, IISER Berhampur · Faculty Mentor: <strong>Dr. Sandeep Chatterjee</strong></p>
-              </div>
-              <span class="cv-period mono text-secondary">MAY 2025 – JUL 2025</span>
-            </div>
-            <ul class="cv-bullets text-secondary">
-              <li>Systematically derived relativistic mechanics and Lorentz transformations in flat Minkowski spacetime.</li>
-              <li>Formulated four-velocity, four-momentum conservation laws, and invariant intervals in tensorial notation.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. COMPUTATIONAL PROJECTS -->
-      <section class="cv-section reveal-up" style="--stagger-index: 5;">
-        <h2 class="cv-section-title mono text-gold">04 // SELECTED COMPUTATIONAL PROJECTS</h2>
-        <div class="cv-entries-list">
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <h3 class="cv-role">ASTRA: High-Performance Rust Astrodynamics Toolkit</h3>
-              <span class="cv-period mono text-secondary">AUTUMN 2025 · PRESENT</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Implemented memory-safe orbital mechanics propagation using 4th/6th-order Yoshida symplectic integrators preserving Hamiltonian energy to ΔE/E₀ &lt; 10⁻¹² over 10⁶ epochs on conservative systems, alongside adaptive 8th-order Dormand-Prince (DOP853) and SGP4 perturbation models.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <h3 class="cv-role">Physics-Informed CT Imaging &amp; ML Inverse Reconstruction</h3>
-              <span class="cv-period mono text-secondary">FEB 2026 · AUG 2026</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Engineered forward Radon projection and Filtered Back-Projection (FBP) reconstruction of Shepp-Logan phantoms. Classified normal tissue vs. hyper-attenuating tumours in Hounsfield Units via logistic regression models.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <h3 class="cv-role">Computational Study of the Quantum Uncertainty Principle using Wave Packets &amp; Fourier Analysis</h3>
-              <span class="cv-period mono text-secondary">JUL 2025 · PRESENT</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Constructed normalized Gaussian wavefunctions and implemented FFT spectral transforms in Python to model position-momentum conjugate duality, numerically quantifying expectation values, standard deviations, and the Δx·Δp ≥ ℏ/2 uncertainty bound across varying packet widths.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <h3 class="cv-role">Stochastic Simulation of Radioactive Decay via Monte Carlo</h3>
-              <span class="cv-period mono text-secondary">JUN 2025 · JUL 2025</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Formulated radioactive decay as a discrete stochastic Markov chain across initial populations N₀ ∈ [10, 10⁴]. Demonstrated breakdown of deterministic continuous kinetics at small numbers and verified fractional RMS σ_N / N₀ ∝ 1/√N₀.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. TECHNICAL SKILLS & MOOCS -->
-      <section class="cv-section reveal-up" style="--stagger-index: 6;">
-        <h2 class="cv-section-title mono text-gold">05 // TECHNICAL COMPETENCIES &amp; CERTIFICATIONS</h2>
-        <div class="cv-skills-grid swiss-grid-12">
-          <div class="col-6 skill-block hairline-box spotlight-card">
-            <span class="meta-index">PROGRAMMING &amp; COMPUTING</span>
-            <p class="skill-line mono"><strong>Languages:</strong> Python, Rust, C/C++, MATLAB, Bash</p>
-            <p class="skill-line mono"><strong>Scientific Stack:</strong> Astropy, photutils, NumPy, SciPy, Matplotlib, Pandas, scikit-learn, IRAF/DAOPHOT, DS9</p>
-            <p class="skill-line mono"><strong>Typesetting:</strong> LaTeX (9 modular course compendiums for PHY &amp; CDS: XeLaTeX, LuaLaTeX, TikZ, PGFPlots)</p>
-          </div>
-
-          <div class="col-6 skill-block hairline-box spotlight-card">
-            <span class="meta-index">COURSEWORK &amp; ONLINE CERTIFICATIONS</span>
-            <p class="skill-line text-secondary"><strong>Stanford University (Coursera):</strong> Machine Learning Specialization</p>
-            <p class="skill-line text-secondary"><strong>University of Michigan:</strong> Python for Everybody Specialization</p>
-            <p class="skill-line text-secondary"><strong>UC Santa Cruz:</strong> C++ Programming &amp; Algorithmic Data Structures</p>
-            <p class="skill-line text-secondary"><strong>Caltech Sagan Workshop:</strong> 2025 Sagan Summer Workshop on Exoplanet Science</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. POSITIONS OF RESPONSIBILITY -->
-      <section class="cv-section reveal-up" style="--stagger-index: 7;">
-        <h2 class="cv-section-title mono text-gold">06 // POSITIONS OF RESPONSIBILITY</h2>
-        <div class="cv-entries-list">
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Active Member: Science Subcouncil</h3>
-                <p class="cv-inst">IISER Berhampur</p>
-              </div>
-              <span class="cv-period mono text-secondary">2025 · PRESENT</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Representing undergraduate physical sciences, organizing technical workshops, and supporting institute academic initiatives.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Club Coordinator: Pixophiles (Photography &amp; Media Club)</h3>
-                <p class="cv-inst">IISER Berhampur</p>
-              </div>
-              <span class="cv-period mono text-secondary">JAN 2025 · 2026</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Executive head of official campus photography and media club. Curated 11 campus events and 4 flagship exhibitions, managing budget and workshops for 200+ students.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Core Member: Naxatra (Astronomy Club)</h3>
-                <p class="cv-inst">IISER Berhampur</p>
-              </div>
-              <span class="cv-period mono text-secondary">2024 · PRESENT</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Coordinated nocturnal astronomical telescope observations (8-inch Dobsonian), public transit viewings, and astrophotography sessions.
-            </p>
-          </div>
-
-          <div class="cv-entry hairline-box spotlight-card">
-            <div class="cv-entry-head">
-              <div>
-                <h3 class="cv-role">Campus Coordinator: Mimansa 2026</h3>
-                <p class="cv-inst">IISER Pune Inter-College National Science Competition</p>
-              </div>
-              <span class="cv-period mono text-secondary">2026</span>
-            </div>
-            <p class="cv-notes text-secondary">
-              Administered registration, logistical coordination, and examination invigilation at IISER Berhampur.
-            </p>
-          </div>
-        </div>
-      </section>
     </div>
-  </div>
+  </section>
+
+  <section class="section no-print" aria-labelledby="cv-pdf">
+    <h2 id="cv-pdf">PDF Preview</h2>
+    <object
+      data="/Soumitra_Pharikal_CV.pdf"
+      type="application/pdf"
+      width="100%"
+      height="720"
+      class="pdf-preview"
+    >
+      <p>
+        Inline PDF preview is unavailable in this browser.
+        <a href="/Soumitra_Pharikal_CV.pdf">Download Soumitra_Pharikal_CV.pdf</a>.
+      </p>
+    </object>
+  </section>
 </BaseLayout>
 
 <style>
   .cv-header {
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
+    padding-bottom: 0.5rem;
   }
 
-  .cv-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-  }
-
-  .cv-meta-strip {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .cv-download-btn {
-    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
-  }
-
-  .cv-identity-block {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-bottom: var(--space-6);
-  }
-
-  .cv-identity-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: var(--space-2);
-  }
-
-  .cv-inst-emblem {
-    border-radius: 6px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-
-  .cv-name {
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    line-height: 1.15;
-    margin: 0;
-  }
-
-  .cv-subline {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  .cv-contact-strip {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    margin-top: 4px;
-  }
-
-  .cv-contact-strip a {
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-
-  .cv-contact-strip a:hover {
-    color: var(--accent-primary);
-    text-decoration: underline;
-  }
-
-  .cv-content-flow {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-10);
-    padding-bottom: var(--space-14);
-  }
-
-  .cv-section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .cv-section-title {
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    margin: 0;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .cv-entries-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .cv-entry {
-    padding: var(--space-4) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .cv-entry-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .cv-institution,
-  .cv-role {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    margin: 0;
-  }
-
-  .cv-degree,
-  .cv-inst {
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  .cv-date-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    font-size: 0.75rem;
-  }
-
-  .cv-period {
-    color: var(--text-tertiary);
-  }
-
-  .cv-grade {
-    font-weight: 600;
-  }
-
-  .cv-notes {
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .cv-bullets {
-    padding-left: 18px;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 0.8125rem;
-    line-height: 1.55;
-  }
-
-  /* Awards Table */
-  .cv-awards-table {
-    padding: var(--space-4) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .award-row {
+  .refs-grid {
     display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 14px;
-    align-items: baseline;
-    font-size: 0.75rem;
-    border-bottom: 1px dashed var(--border-subtle);
-    padding-bottom: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 
-  .award-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+  .pdf-preview {
+    display: block;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
   }
 
-  .award-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  /* Skills Grid */
-  .skill-block {
-    padding: var(--space-4) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .skill-line {
-    font-size: 0.78125rem;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  @media (max-width: 768px) {
-    .award-row {
+  @media (max-width: 640px) {
+    .refs-grid {
       grid-template-columns: 1fr;
-      gap: 4px;
     }
 
-    .cv-date-col {
-      align-items: flex-start;
-    }
-  }
-
-  /* Publication-Grade Academic CV Print Stylesheet */
-  @media print {
-    :global(body) {
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      font-size: 10pt !important;
-      line-height: 1.4 !important;
-    }
-
-    :global(.masthead-wrapper),
-    :global(.floating-dock),
-    :global(footer),
-    :global(.film-grain-overlay),
-    :global(.custom-cursor),
-    :global(.cosmic-backdrop),
-    :global(#scroll-progress-bar),
-    .cv-download-btn,
-    .pulse-dot,
-    .meta-index {
-      display: none !important;
-    }
-
-    .monograph-container {
-      max-width: 100% !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .cv-header {
-      padding-top: 0 !important;
-      padding-bottom: 12pt !important;
-    }
-
-    .cv-identity-block {
-      border-bottom: 1.5pt solid #000000 !important;
-      padding-bottom: 8pt !important;
-    }
-
-    .cv-name {
-      font-size: 20pt !important;
-      color: #000000 !important;
-      font-family: var(--font-serif) !important;
-    }
-
-    .cv-subline {
-      font-size: 9pt !important;
-      color: #333333 !important;
-    }
-
-    .cv-contact-strip {
-      font-size: 8pt !important;
-      color: #333333 !important;
-    }
-
-    .cv-section-title {
-      font-size: 10.5pt !important;
-      font-weight: 700 !important;
-      color: #000000 !important;
-      border-bottom: 1pt solid #000000 !important;
-      margin-top: 10pt !important;
-      padding-bottom: 2pt !important;
-      page-break-after: avoid;
-    }
-
-    .cv-entry {
-      border: none !important;
-      background: transparent !important;
-      padding: 4pt 0 !important;
-      page-break-inside: avoid;
-    }
-
-    .cv-institution,
-    .cv-role {
-      font-size: 10.5pt !important;
-      font-weight: 600 !important;
-      color: #000000 !important;
-    }
-
-    .cv-degree,
-    .cv-inst {
-      font-size: 9pt !important;
-      color: #222222 !important;
-    }
-
-    .cv-date-col {
-      font-size: 8.5pt !important;
-      color: #333333 !important;
-    }
-
-    .cv-grade {
-      color: #000000 !important;
-      font-weight: 700 !important;
-    }
-
-    .cv-notes,
-    .cv-bullets {
-      font-size: 8.5pt !important;
-      color: #222222 !important;
-      line-height: 1.35 !important;
-    }
-
-    .cv-awards-table {
-      border: none !important;
-      background: transparent !important;
-      padding: 0 !important;
-      page-break-inside: avoid;
-    }
-
-    .award-row {
-      border-bottom: 0.5pt solid #CCCCCC !important;
-      padding: 3pt 0 !important;
-    }
-
-    .skill-block {
-      border: none !important;
-      background: transparent !important;
-      padding: 0 !important;
-      page-break-inside: avoid;
-    }
-
-    .skill-line {
-      font-size: 8.5pt !important;
-      color: #222222 !important;
+    .pdf-preview {
+      height: 460px;
     }
   }
-
 </style>

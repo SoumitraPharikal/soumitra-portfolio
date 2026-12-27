@@ -2,10 +2,10 @@
 title: "Quantum Mechanics I (PHY303)"
 courseCode: "PHY303"
 subject: "Quantum Physics & Wave Mechanics"
-date: "Autumn 2026 · Semester V"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+date: "Autumn 2026, Semester V"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 48
+status: "in-preparation"
 topicsCovered:
   - "Dirac bra-ket Hilbert space formalism, linear operators, and Heisenberg uncertainty relations"
   - "Exact 1D stationary states, finite potential wells, and WKB/barrier quantum tunneling"
@@ -54,5 +54,5 @@ $$L^2 |l, m\rangle = \hbar^2 l(l+1) |l, m\rangle, \quad L_z |l, m\rangle = \hbar
 ---
 
 ## Download & Resource Access
-- **Download PDF Compendium:** Available upon institutional request.
+- **Status:** Notes in preparation.
 - **LaTeX Source Code:** Archival TeX documents maintained in local repository.

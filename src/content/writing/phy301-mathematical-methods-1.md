@@ -2,10 +2,10 @@
 title: "Mathematical Methods I (PHY301)"
 courseCode: "PHY301"
 subject: "Mathematical Physics & Complex Analysis"
-date: "Autumn 2026 · Semester V"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+date: "Autumn 2026, Semester V"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 52
+status: "in-preparation"
 topicsCovered:
   - "Curvilinear coordinate vector calculus, metric tensors, and Helmholtz decomposition"
   - "Complex analyticity, Cauchy-Riemann conditions, Laurent series, and residue contour integration"
@@ -47,5 +47,5 @@ Yielding the indicial equation $r(r - 1) + p_0 r + q_0 = 0$.
 ---
 
 ## Download & Resource Access
-- **Download PDF Compendium:** Available upon academic request.
+- **Status:** Notes in preparation.
 - **LaTeX Source Code:** Structured modular TeX files with inline analytical proofs.

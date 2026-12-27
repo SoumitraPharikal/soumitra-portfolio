@@ -1,17 +1,15 @@
 ---
-title: "Computational Study of the Quantum Uncertainty Principle via Wave Packets & Fourier Analysis"
+title: "Computational Study of the Quantum Uncertainty Principle via Wave Packets and Fourier Analysis"
 codeName: "QM-WAVE-FFT"
 subtitle: "Gaussian Wave Packet Duality, Fast Fourier Transform (FFT) Spectral Mapping & Conjugate Variance Bounds"
-period: "Jul 2025 · Present"
+period: "Jul 2025 - Present"
 category: "Computational Physics"
 primaryLanguage: "Python"
 techStack: ["Python", "NumPy", "SciPy FFT", "Spectral Methods", "Matplotlib Animation", "LaTeX Report"]
-leadMetrics: "Δx·Δp ≥ ℏ/2 Verified · FFT Conjugate Duality · Gaussian Wave-Packet Simulator"
-featured: true
-hasSimulation: false
-repoUrl: "https://github.com/SoumitraPharikal"
-docsUrl: "https://github.com/SoumitraPharikal"
-order: 6
+leadMetrics: "Δx, Δp ≥ ℏ/2 Verified, FFT Conjugate Duality, Gaussian Wave-Packet Simulator"
+featured: false
+order: 8
+summary: "Continuous Gaussian wave packet duality, Fast Fourier Transform (FFT) spectral mapping, and numerical verification of the conjugate variance bound."
 ---
 
 ## 01. Overview

@@ -2,16 +2,17 @@
 title: "Kerr Geodesic Integration and Numerical Orbital Dynamics"
 codeName: "KERR-GEO"
 subtitle: "Hamiltonian Ray-Tracing, Carter Constant Invariant & Extremal Horizon Scattering in Kerr Spacetime"
-period: "Nov 2026"
+period: "Mar 2026 - Aug 2026"
 category: "Computational Physics"
 primaryLanguage: "Python"
 techStack: ["General Relativity", "Hamiltonian Dynamics", "Carter Constant", "Symplectic Integration", "Halley Method", "Python"]
-leadMetrics: "Conserved Carter Constant ΔQ/Q₀ < 10⁻¹⁴ · 100-Digit Decimal Benchmark (|b_ph error| < 67 ε_mach)"
+leadMetrics: "Conserved Carter Constant ΔQ/Q₀ < 10⁻¹⁴, 100-Digit Decimal Benchmark (|b_ph error| < 67 ε_mach)"
 featured: true
-hasSimulation: false
 repoUrl: "https://github.com/SoumitraPharikal/Kerr-Geodesic-Integrator"
 docsUrl: "https://github.com/SoumitraPharikal/Kerr-Geodesic-Integrator#readme"
-order: 7
+order: 1
+summary: "Implemented an 8D canonical Hamiltonian geodesic ray-tracing integrator in Boyer-Lindquist coordinates around spinning Kerr black holes, deployed with an interactive web visualization interface. Validated numerical stability and Carter-constant conservation against 100-digit arbitrary-precision benchmarks."
+demoUrl: "https://kerr-geodesic-integrator.vercel.app/"
 ---
 
 ## 01. Overview
@@ -19,7 +20,7 @@ order: 7
 `KERR-GEO` is an independently verified computational General Relativity suite for integrating null and timelike geodesics in curved spacetimes, beginning with spherically symmetric Schwarzschild geometries and extending to stationary, axisymmetric rotating Kerr black holes.
 
 Built from first principles in Python (3.11+) with strict typing, exact analytical metric derivatives, and comprehensive unit tests, the framework investigates:
-- **Canonical 8-dimensional Hamiltonian ray tracing** in Boyer–Lindquist coordinates $(t, r, \theta, \phi, p_t, p_r, p_\theta, p_\phi)$.
+- **Canonical 8-dimensional Hamiltonian ray tracing** in Boyer-Lindquist coordinates $(t, r, \theta, \phi, p_t, p_r, p_\theta, p_\phi)$.
 - **Strict conservation of orbital invariants:** Killing energy $E = -p_t$, axial angular momentum $L_z = p_\phi$, the Carter constant $\mathcal{Q}$, and the null/timelike Hamiltonian constraint $\mathcal{H} \equiv 0$.
 - **High-spin black-hole orbital dynamics:** Frame dragging in the ergosphere, circular photon orbits ($r_{\rm ph}$), photon capture cross-sections, and critical impact parameters ($b_{\rm ph}$).
 - **Precision verification against independent 100-digit decimal benchmarks** using Halley's third-order solver on the depressed cubic orbit condition.
@@ -28,7 +29,7 @@ Built from first principles in Python (3.11+) with strict typing, exact analytic
 
 ## 02. Motivation & Theoretical Objective
 
-Light propagation in the strong-field regime of rotating black holes forms the mathematical backbone of modern gravitational physics—from Event Horizon Telescope (EHT) shadow imaging of M87* and Sgr A* to gravitational lensing, extreme mass-ratio inspirals (EMRIs), and reverberation mapping in active galactic nuclei (AGN).
+Light propagation in the strong-field regime of rotating black holes forms the mathematical backbone of modern gravitational physics-from Event Horizon Telescope (EHT) shadow imaging of M87* and Sgr A* to gravitational lensing, extreme mass-ratio inspirals (EMRIs), and reverberation mapping in active galactic nuclei (AGN).
 
 Numerical ray tracers frequently suffer from two common failure modes:
 1. **Coordinate Singularities & Spurious Drift:** Coordinate singularities at the outer event horizon $r_+ = M + \sqrt{M^2 - a^2}$ cause numerical integrators using Cartesian projections or naïve Euler/Runge-Kutta schemes to suffer catastrophic step-size collapse and runaway invariant drift.
@@ -40,9 +41,9 @@ Numerical ray tracers frequently suffer from two common failure modes:
 
 ## 03. Mathematical & Physical Model
 
-### 3.1 Boyer–Lindquist Kerr Metric
+### 3.1 Boyer-Lindquist Kerr Metric
 
-In geometrized units ($G = c = M = 1$), the Kerr spacetime metric in Boyer–Lindquist coordinates $x^\mu = (x^0 \equiv t, r, \theta, \phi)$ with signature $(-, +, +, +)$ has the line element:
+In geometrized units ($G = c = M = 1$), the Kerr spacetime metric in Boyer-Lindquist coordinates $x^\mu = (x^0 \equiv t, r, \theta, \phi)$ with signature $(-, +, +, +)$ has the line element:
 
 $$ds^2 = -\left(1 - \frac{2r}{\Sigma}\right) dt^2 - \frac{4ar\sin^2\theta}{\Sigma}\, dt\, d\phi + \frac{\Sigma}{\Delta}\, dr^2 + \Sigma\, d\theta^2 + \left(r^2 + a^2 + \frac{2a^2 r\sin^2\theta}{\Sigma}\right)\sin^2\theta\, d\phi^2$$
 
@@ -99,7 +100,7 @@ The architecture is implemented in standard modular Python under `src/geodesics/
 - **Metric Protocol (`metrics/base.py`):** An abstract base class defining the signature, coordinates, covariant tensor $g_{\mu\nu}$, contravariant inverse $g^{\mu\nu}$, and analytical spatial derivatives $\partial_r g^{\alpha\beta}, \partial_\theta g^{\alpha\beta}$.
 - **Analytical Metrics (`metrics/schwarzschild.py`, `metrics/kerr.py`):** Implements closed-form contravariant derivatives without finite-difference approximation noise.
 - **Hamiltonian Evaluator (`hamiltonian.py`):** Vectorized evaluation of phase-space velocities $\dot{x}^\mu$ and conjugate forces $\dot{p}_\mu$.
-- **Adaptive Integrator (`integrator.py`):** High-order adaptive Runge-Kutta (Dormand–Prince RK45 / Radau) with step-size adaptation governed by local truncation error:
+- **Adaptive Integrator (`integrator.py`):** High-order adaptive Runge-Kutta (Dormand-Prince RK45 / Radau) with step-size adaptation governed by local truncation error:
   $$h_{\rm next} = h \cdot \min\left(2.0, \max\left(0.2, 0.9 \left(\frac{\text{tol}}{\|\mathbf{e}\|_\infty}\right)^{1/5}\right)\right)$$
 - **Terminal Event Detection (`events.py`):**
   - Horizon crossing: $r(\lambda) \le r_+ + \epsilon_{\rm horizon}$ (black hole capture).

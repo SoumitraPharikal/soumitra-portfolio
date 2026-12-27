@@ -2,10 +2,10 @@
 title: "Classical Mechanics (PHY305)"
 courseCode: "PHY305"
 subject: "Classical Mechanics & Variational Principles"
-date: "Autumn 2026 · Semester V"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+date: "Autumn 2026, Semester V"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 42
+status: "in-preparation"
 topicsCovered:
   - "Hamilton's variational principle of stationary action and Euler-Lagrange equations with constraints"
   - "Central force orbital dynamics, effective potentials, Kepler integration, and Rutherford scattering"
@@ -49,5 +49,5 @@ $$I_3 \dot{\omega}_3 - (I_1 - I_2)\omega_1 \omega_2 = 0$$
 ---
 
 ## Download & Resource Access
-- **Download PDF Compendium:** Available upon academic request.
-- **LaTeX Source Code:** Available upon academic request.
+- **Status:** Notes in preparation.
+- **LaTeX Source Code:** Notes in preparation.

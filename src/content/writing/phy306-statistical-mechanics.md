@@ -2,10 +2,11 @@
 title: "Statistical Mechanics (PHY306)"
 courseCode: "PHY306"
 subject: "Ensemble Theory, Quantum Statistics & Phase Transitions"
-date: "Spring 2027 · Semester VI"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
+date: "Spring 2027, Semester VI"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pdfPath: "/notes/PHY306_Statistical_Mechanics_Compendium.pdf"
 pageCount: 78
+status: "available"
 topicsCovered:
   - "Phase space geometry, Liouville's theorem, microcanonical ensemble, and the Gibbs paradox"
   - "Canonical and grand canonical partition functions, generalized equipartition, and thermodynamic fluctuations"
@@ -17,7 +18,7 @@ order: 9
 
 ## Course Overview
 
-A comprehensive, publication-grade LaTeX compendium for `PHY306: Statistical Mechanics`, covering classical and quantum ensemble theory, density matrix mechanics, ideal degenerate quantum gases, photon thermodynamics, and lattice vibrational modes in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ** across 78 pages of complete theory, worked examples, practice problems, and solved past examination papers (quizzes, mid-sems, and end-sems).
+A comprehensive, publication-grade LaTeX compendium for `PHY306: Statistical Mechanics`, covering classical and quantum ensemble theory, density matrix mechanics, ideal degenerate quantum gases, photon thermodynamics, and lattice vibrational modes in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX, LuaLaTeX, tcolorbox, TikZ** across 78 pages of complete theory, worked examples, practice problems, and solved past examination papers (quizzes, mid-sems, and end-sems).
 
 ---
 
@@ -33,13 +34,13 @@ For stationary equilibrium ensembles, $\frac{\partial\rho}{\partial t} = 0 \impl
 
 ---
 
-### 2. Microcanonical Ensemble & The Sackur–Tetrode Equation
+### 2. Microcanonical Ensemble & The Sackur-Tetrode Equation
 
 For an isolated system with macrostate $(E, V, N)$, the microcanonical phase volume of the energy shell is determined by integrating over the $3N$-dimensional momentum hypersphere:
 
 $$\Omega(E, V, N) = \frac{1}{N! h^{3N}} \int_{E \le H(q,p) \le E + \Delta E} d^{3N}q\, d^{3N}p = \frac{V^N}{N! h^{3N}} \frac{(2\pi m E)^{3N/2}}{\Gamma(3N/2 + 1)}$$
 
-Applying the Boltzmann entropy relation $S = k_B \ln \Omega$ and Stirling's approximation yields the resolution of the Gibbs paradox and the Sackur–Tetrode equation:
+Applying the Boltzmann entropy relation $S = k_B \ln \Omega$ and Stirling's approximation yields the resolution of the Gibbs paradox and the Sackur-Tetrode equation:
 
 $$S(E, V, N) = N k_B \left[ \ln\left( \frac{V}{N} \left(\frac{4\pi m E}{3N h^2}\right)^{3/2} \right) + \frac{5}{2} \right]$$
 
@@ -71,7 +72,7 @@ Demonstrating relative fluctuations scale as $1/\sqrt{N} \to 0$ in the thermodyn
 
 The thermal equilibrium density matrix $\hat{\rho} = \frac{1}{\mathcal{Z}} e^{-\beta(\hat{H} - \mu\hat{N})}$ for indistinguishable non-interacting quantum particles yields the unified single-particle orbital occupation:
 
-$$\langle n_k \rangle = \frac{1}{e^{\beta(\epsilon_k - \mu)} + \alpha}, \qquad \alpha = \begin{cases} 0 & \text{Maxwell–Boltzmann} \\ -1 & \text{Bose–Einstein} \\ +1 & \text{Fermi–Dirac} \end{cases}$$
+$$\langle n_k \rangle = \frac{1}{e^{\beta(\epsilon_k - \mu)} + \alpha}, \qquad \alpha = \begin{cases} 0 & \text{Maxwell-Boltzmann} \\ -1 & \text{Bose-Einstein} \\ +1 & \text{Fermi-Dirac} \end{cases}$$
 
 With density of states for 3D non-relativistic particles of spin $s$:
 
@@ -95,7 +96,7 @@ $$P_0 = \frac{2}{5} \frac{N}{V} \epsilon_F = \frac{(3\pi^2)^{2/3}\hbar^2}{5m}\le
 
 ---
 
-### 6. Ideal Bose Gas & Bose–Einstein Condensation (BEC)
+### 6. Ideal Bose Gas & Bose-Einstein Condensation (BEC)
 
 Because chemical potential for bosons must satisfy $\mu \le 0$, saturation of the excited-state integral triggers macro-occupation of the $\mathbf{k} = 0$ ground state below critical temperature $T_c$:
 
@@ -117,7 +118,7 @@ $$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2} \quad (T < T_c), \qquad P
 2. **Part II: The Microcanonical Ensemble**
    - Phase volume and density of states for isolated systems $(E, V, N)$.
    - Statistical entropy, temperature definition, and the first law of thermodynamics.
-   - Ideal gas phase volume in $3N$ dimensions, Gibbs paradox, and Sackur–Tetrode formula.
+   - Ideal gas phase volume in $3N$ dimensions, Gibbs paradox, and Sackur-Tetrode formula.
    - Spin-1/2 paramagnet in an external magnetic field and 1D harmonic oscillator lattices.
 
 3. **Part III: The Canonical Ensemble**
@@ -136,7 +137,7 @@ $$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2} \quad (T < T_c), \qquad P
    - Von Neumann quantum Liouville equation $i\hbar \dot{\hat{\rho}} = [\hat{H}, \hat{\rho}]$.
    - Canonical and grand-canonical density operators for indistinguishable quantum particles.
 
-6. **Part VI: Three Statistics (Maxwell–Boltzmann, Bose–Einstein, Fermi–Dirac)**
+6. **Part VI: Three Statistics (Maxwell-Boltzmann, Bose-Einstein, Fermi-Dirac)**
    - Symmetric and antisymmetric state counting for bosons and fermions.
    - Derivation of the three distributions via grand partition functions.
    - Free particle density of states in $d$ dimensions and classical correspondence limits.
@@ -147,12 +148,12 @@ $$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2} \quad (T < T_c), \qquad P
    - Pauli spin paramagnetism and Landau orbital diamagnetism of the conduction electron gas.
 
 8. **Part VIII: The Ideal Bose Gas & Black-Body Radiation**
-   - Bose gas equation of state, chemical potential singularity at $\mu \to 0^-$, and Bose–Einstein condensation.
+   - Bose gas equation of state, chemical potential singularity at $\mu \to 0^-$, and Bose-Einstein condensation.
    - Condensate fraction $N_0/N = 1 - (T/T_c)^{3/2}$ and thermodynamic behavior below $T_c$.
-   - Relativistic photon gas ($\mu = 0$): mode density, Planck spectral distribution, Stefan–Boltzmann law, and Wien displacement.
+   - Relativistic photon gas ($\mu = 0$): mode density, Planck spectral distribution, Stefan-Boltzmann law, and Wien displacement.
 
 9. **Part IX: Lattice Vibrations & Specific Heat of Solids**
-   - Classical Dulong–Petit specific heat law and its quantum cryogenic breakdown.
+   - Classical Dulong-Petit specific heat law and its quantum cryogenic breakdown.
    - Einstein model of independent harmonic oscillators: optical phonon freeze-out.
    - Debye model of continuum acoustic waves: Debye frequency $\omega_D$, Debye temperature $\Theta_D$, and the cryogenic $T^3$ specific heat law.
 
@@ -166,7 +167,7 @@ $$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2} \quad (T < T_c), \qquad P
     - Internal degrees of freedom: rotational and vibrational modes of diatomic gases.
     - Exactly solvable interacting model: 1D Ising chain via the transfer matrix method.
 
-12. **Part XII–XV: Conceptual Review, Solved Past Papers & Mathematical Toolkit**
+12. **Part XII-XV: Conceptual Review, Solved Past Papers & Mathematical Toolkit**
     - Viva-style conceptual review: common theoretical pitfalls and physical intuitions.
     - Complete step-by-step solutions for past quizzes, mid-semester, and end-semester examinations at IISER Berhampur.
-    - Mathematical toolkit: Stirling series, Gaussian/Gamma integrals, Bose–Fermi integrals, and Legendre transforms.
+    - Mathematical toolkit: Stirling series, Gaussian/Gamma integrals, Bose-Fermi integrals, and Legendre transforms.

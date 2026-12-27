@@ -2,10 +2,10 @@
 title: "Discrete Structures and Computation (CDS304)"
 courseCode: "CDS304"
 subject: "Discrete Mathematics, Graph Theory & Automata"
-date: "Spring 2027 · Semester VI"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+date: "Spring 2027, Semester VI"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 44
+status: "in-preparation"
 topicsCovered:
   - "Propositional and first-order predicate logic, structural induction, and formal proof systems"
   - "Set relations, equivalence classes, partially ordered sets (posets), Hasse diagrams, and lattices"
@@ -17,7 +17,7 @@ order: 6
 
 ## Course Overview
 
-A rigorous LaTeX compendium for `CDS304: Discrete Mathematics, Graph Theory & Automata` authored for CourseworkI coursework in the Department of Physical Sciences / Computational & Data Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ**.
+A rigorous LaTeX compendium for `CDS304: Discrete Mathematics, Graph Theory & Automata` authored for CourseworkI coursework in the Department of Physical Sciences / Computational & Data Sciences at IISER Berhampur. Typeset in **XeLaTeX, LuaLaTeX, tcolorbox, TikZ**.
 
 ## Representative Mathematical Formulation
 

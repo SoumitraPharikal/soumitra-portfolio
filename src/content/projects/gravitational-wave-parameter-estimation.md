@@ -1,17 +1,18 @@
 ---
-title: "Gravitational-Wave Matched-Filtering & Bayesian Parameter Estimation"
+title: "GW-INFERENCE: Gravitational-Wave Matched Filtering and Bayesian PE"
 codeName: "GW-INFERENCE"
 subtitle: "Robust CBC Detection Statistics, Welch PSD Estimation & Bayesian Parameter Recovery"
-period: "Nov 2026"
+period: "Aug 2026 - Nov 2026"
 category: "Computational Physics"
 primaryLanguage: "Python"
 techStack: ["Gravitational Waves", "Matched Filtering", "Welch PSD", "Bayesian Inference", "GWOSC", "Pytest"]
-leadMetrics: "154/154 Unit Tests Passing · Exact Parseval Energy Conservation · B=1000 Paired Bootstrap"
+leadMetrics: "522-Test Verification Suite, Exact Parseval Energy Conservation, B=1000 Paired Bootstrap"
 featured: true
-hasSimulation: false
 repoUrl: "https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference"
 docsUrl: "https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference#readme"
-order: 8
+order: 2
+summary: "Built a matched-filtering and Whittle-likelihood Bayesian parameter-estimation pipeline using Parseval-conserving Fourier conventions and Welch PSD estimators, paired with a browser-based analysis explorer. Validated posterior recovery on real GWOSC detector strain data (GW150914, GW170817), backed by a 522-test verification suite."
+demoUrl: "https://gwlab.vercel.app/"
 ---
 
 ## 01. Overview
@@ -140,9 +141,9 @@ Parameters inferred via MCMC (Affine-Invariant Ensemble Sampler / `emcee`) and N
 
 ## 06. Results, Verification & Test Suite Architecture
 
-### 6.1 Automated Test Suite (154/154 Tests Passing)
+### 6.1 Automated Test Suite (522-Test Verification Suite)
 
-The repository enforces complete regression coverage across three hierarchical test suites:
+The overall repository is backed by a **522-test verification suite**. The initial Stage 1.1/1.2 core suite (154/154 passing at initial milestone freeze, later expanded to 522 total tests) covered three foundational modules:
 - **`test_conventions.py` (86 tests):** Validates real FFT continuous scaling, discrete Parseval theorem across white, sinusoidal, and impulse signals, Hermitian symmetries, and one-sided periodogram expectation values $\mathbb{E}[\widehat{S}_n] = 2\sigma^2/f_s$.
 - **`test_noise.py` (13 tests):** Verifies zero-mean Gaussian distribution, sample variance convergence, temporal independence, and deterministic PRNG seed reproducibility.
 - **`test_psd.py` (58 tests):** Audits Tukey window power normalization $S_2$, Welch mean PSD convergence, sample median estimator, finite-sample $C(K)$ order statistics, and variance inflation factors $\kappa_{\rm overlap}$.
@@ -162,6 +163,6 @@ The pipeline is verified against publicly available gravitational-wave event dat
 ## 07. Resources & Documentation
 
 - **GitHub Repository:** [github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference)
-- **Implementation Reports:** [Stage 1.1 Technical Report](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference/blob/master/reports/Stage_1_1_Implementation_Report.md) · [Stage 1.2 Welch PSD Report](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference/blob/master/reports/Stage_1_2_Implementation_Report.md)
+- **Implementation Reports:** [Stage 1.1 Technical Report](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference/blob/master/reports/Stage_1_1_Implementation_Report.md), [Stage 1.2 Welch PSD Report](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference/blob/master/reports/Stage_1_2_Implementation_Report.md)
 - **Numerical Validation Scripts:** [validate_welch_psd.py](https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference/blob/master/scripts/validate_welch_psd.py)
 - **License:** MIT Academic Open-Source

@@ -1,17 +1,15 @@
 ---
-title: "Variable Star Photometry & Isochrone Fitting Pipeline for IC 1369"
+title: "Variable Star Photometry and Isochrone Fitting Pipeline for IC 1369"
 codeName: "IC1369-PIPE"
 subtitle: "Astronomical CCD Reduction, DAOPHOT PSF Photometry & Lomb-Scargle Variability Analysis"
-period: "Jun 2026 – Aug 2026"
+period: "Jun 2026 - Aug 2026"
 category: "Observational Astrophysics"
 primaryLanguage: "Python"
 techStack: ["Python", "Astropy", "photutils", "DAOPHOT", "IRAF", "DS9", "PARSEC Isochrones"]
-leadMetrics: "Period FAP < 10⁻⁶ · σ_phot ≤ 0.014 mag"
-featured: true
-hasSimulation: false
-repoUrl: "https://github.com/SoumitraPharikal"
-docsUrl: "https://github.com/SoumitraPharikal"
-order: 2
+leadMetrics: "Period FAP < 10⁻⁶, σ_phot ≤ 0.014 mag"
+featured: false
+order: 6
+summary: "Reduced 814 R-band time-series CCD frames of Galactic open cluster IC 1369 acquired with the 0.61 m VASISTHA telescope at IERCOO, West Bengal. Executed DAOPHOT PSF photometry, Lomb-Scargle periodogram searches, phase-folding for four candidate variable stars, and PARSEC isochrone fitting."
 ---
 
 ## 01. Overview
@@ -66,7 +64,7 @@ $$V - M_V = 5 \log_{10}(d) - 5 + R_V E(B-V)$$
 
 - Reduced all 814 CCD frames across multi-night observations.
 - Isolated and characterized **four candidate variable stars**, confirming periodic pulsation signatures with periods ranging from $0.24\text{ d}$ to $1.48\text{ d}$ and $\text{FAP} < 10^{-6}$.
-- Successfully generated clean $V \text{ vs. } (B-V)$ Color-Magnitude Diagrams, constraining the cluster age to $\tau \approx 1.0\text{–}1.2\text{ Gyr}$ via PARSEC isochrone matching.
+- Successfully generated clean $V \text{ vs. } (B-V)$ Color-Magnitude Diagrams, constraining the cluster age to $\tau \approx 1.0\text{-}1.2\text{ Gyr}$ via PARSEC isochrone matching.
 
 ---
 

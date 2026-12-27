@@ -1,0 +1,96 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import 'katex/dist/katex.min.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const rel = entry.data.pdfPath?.replace(/^\/+/, '');
+const hasPdf =
+  entry.data.status === 'available' &&
+  Boolean(rel) &&
+  fs.existsSync(path.resolve('public', rel as string));
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Soumitra Pharikal`}
+  description={`Course notes and syllabus summary for ${entry.data.title} (${entry.data.subject}) at IISER Berhampur.`}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/notes/">Course Notes</a>
+    <span class="inline-sep" aria-hidden="true">/</span>
+    <span class="mono">{entry.data.courseCode}</span>
+  </nav>
+
+  <header class="detail-header">
+    <h1>{entry.data.title}</h1>
+    <p class="record-meta">
+      <span class="mono">{entry.data.courseCode}</span> | {entry.data.date}
+      {hasPdf && entry.data.pageCount ? ` | ${entry.data.pageCount} pages` : ''}
+    </p>
+    <p class="muted">{entry.data.subject}</p>
+    <p class="inline-links detail-links">
+      {hasPdf ? (
+        <>
+          <a href={entry.data.pdfPath} download>[Download PDF]</a>
+          <a href={entry.data.pdfPath}>[Open PDF]</a>
+        </>
+      ) : (
+        <span class="muted">Notes in preparation</span>
+      )}
+      <a href="/notes/">[Back to Course Notes]</a>
+    </p>
+  </header>
+
+  <section class="topics-block" aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Topics Covered</h2>
+    <ul>
+      {entry.data.topicsCovered.map((topic) => (
+        <li>{topic}</li>
+      ))}
+    </ul>
+  </section>
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+  }
+
+  .detail-header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-links {
+    margin-top: 0.65rem;
+  }
+
+  .topics-block {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+</style>
