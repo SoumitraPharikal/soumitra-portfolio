@@ -2,10 +2,11 @@
 title: "Mathematical Methods II (PHY302)"
 courseCode: "PHY302"
 subject: "Partial Differential Equations, Green's Functions & Complex Analysis"
-date: "Spring 2027 · Semester VI"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
+date: "Spring 2027, Semester VI"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pdfPath: "/notes/PHY302_Mathematical_Methods_II.pdf"
 pageCount: 116
+status: "available"
 topicsCovered:
   - "Sturm-Liouville self-adjoint eigenvalue problems, generalized Fourier-Legendre series & completeness"
   - "Fourier and Laplace integral transforms, Dirac delta distributions, and Sokhotski-Plemelj formula"
@@ -17,13 +18,13 @@ order: 7
 
 ## Course Overview
 
-A comprehensive, publication-grade LaTeX compendium for `PHY302: Mathematical Methods II`, covering advanced boundary-value problems, transform theory, operator methods, and distribution theory in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ** across 116 pages of rigorous analytical derivations, worked exam problems, and solved past papers (2024–2026).
+A comprehensive, publication-grade LaTeX compendium for `PHY302: Mathematical Methods II`, covering advanced boundary-value problems, transform theory, operator methods, and distribution theory in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX, LuaLaTeX, tcolorbox, TikZ** across 116 pages of rigorous analytical derivations, worked exam problems, and solved past papers (2024-2026).
 
 ---
 
 ## Representative Mathematical Formulations
 
-### 1. Sturm–Liouville Self-Adjoint Eigenvalue Systems
+### 1. Sturm-Liouville Self-Adjoint Eigenvalue Systems
 
 The canonical self-adjoint differential operator acting on Hilbert space $L^2([a,b], w(x)dx)$ is expressed as:
 
@@ -49,7 +50,7 @@ The Dirac delta distribution $\delta(x - a)$ and its distributional derivatives 
 
 $$\int_{-\infty}^\infty f(x) \delta^{(k)}(x - a)\, dx = (-1)^k f^{(k)}(a)$$
 
-With the Sokhotski–Plemelj boundary relation linking Cauchy principal values and distributional delta limits on the real axis:
+With the Sokhotski-Plemelj boundary relation linking Cauchy principal values and distributional delta limits on the real axis:
 
 $$\lim_{\epsilon \to 0^+} \frac{1}{x \pm i\epsilon} = \mathcal{P}\left(\frac{1}{x}\right) \mp i\pi \delta(x)$$
 
@@ -90,10 +91,10 @@ $$u(\mathbf{r}) = \int_V G(\mathbf{r}, \mathbf{r}') f(\mathbf{r}')\, dV' + \oint
 
 ## Syllabus & Comprehensive Modular Breakdown
 
-1. **Part I: Sturm–Liouville Theory & Orthogonal Expansions**
+1. **Part I: Sturm-Liouville Theory & Orthogonal Expansions**
    - Function spaces, inner products, and boundary condition classifications.
    - Reducing general linear second-order differential equations to self-adjoint form.
-   - Eigenvalue spectra, oscillation theorems, and Fourier–Legendre expansions on $x \in [-1, 1]$.
+   - Eigenvalue spectra, oscillation theorems, and Fourier-Legendre expansions on $x \in [-1, 1]$.
 
 2. **Part II: Fourier Series, Fourier Transforms & Laplace Transforms**
    - Complex Fourier series, Dirichlet kernel convergence, and Parseval energy conservation.
@@ -103,7 +104,7 @@ $$u(\mathbf{r}) = \int_V G(\mathbf{r}, \mathbf{r}') f(\mathbf{r}')\, dV' + \oint
 3. **Part III: Generalized Functions & Distribution Theory**
    - Dirac delta definition, testing function spaces, and distributional derivatives.
    - Fourier representations of $\delta(x)$ and completeness relations.
-   - Principal value distributions, Cauchy kernels, and the Sokhotski–Plemelj theorem.
+   - Principal value distributions, Cauchy kernels, and the Sokhotski-Plemelj theorem.
 
 4. **Part IV: Partial Differential Equations in Physical Systems**
    - Method of characteristics for first-order quasi-linear equations and shock formations.
@@ -125,7 +126,7 @@ $$u(\mathbf{r}) = \int_V G(\mathbf{r}, \mathbf{r}') f(\mathbf{r}')\, dV' + \oint
    - Keyhole contour integration for algebraic integrals $\int_0^\infty \frac{x^\alpha}{x^2 + \sqrt{2}x + 1} dx$.
    - Infinite series evaluation and binomial summation via residue calculus.
 
-8. **Part VIII: Solved Past Examination Papers & Practice Compendium (2024–2026)**
+8. **Part VIII: Solved Past Examination Papers & Practice Compendium (2024-2026)**
    - Complete analytical solutions for mid-semester and end-semester past papers (2024, 2025, 2026) at IISER Berhampur.
    - In-depth problem analysis: Fourier transform of an integral, circular drumhead Bessel modes, and spherical harmonic Poisson solutions.
    - Cross-referenced index of examination problems and complete formula sheet.

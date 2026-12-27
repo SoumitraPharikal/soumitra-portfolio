@@ -1,17 +1,17 @@
 ---
-title: "Physics-Informed Synthetic CT Reconstruction & Lesion Classification"
+title: "Physics-Informed CT Image Reconstruction and ML Classification"
 codeName: "CT-RADON-ML"
 subtitle: "2D Slice-Wise Radon Projections, Ram-Lak Filtered Back-Projection & Hounsfield Lesion Classification"
-period: "Feb 2026 – Aug 2026"
+period: "Feb 2026 - Aug 2026"
 category: "Computational Physics & Medical Imaging"
 primaryLanguage: "Python"
 techStack: ["Python", "NumPy", "SciPy", "scikit-image", "scikit-learn", "Matplotlib"]
-leadMetrics: "[Synthetic Phantom Proof-of-Concept] · 180° Ram-Lak FBP inversion · Shepp-Logan phantom · HU segmentation"
+leadMetrics: "[Synthetic Phantom Proof-of-Concept], 180° Ram-Lak FBP inversion, Shepp-Logan phantom, HU segmentation"
 featured: true
-hasSimulation: false
 repoUrl: "https://github.com/SoumitraPharikal"
 docsUrl: "https://github.com/SoumitraPharikal"
-order: 4
+order: 3
+summary: "Built a CT reconstruction pipeline using Shepp-Logan phantoms, Radon transforms, filtered back-projection, and Hounsfield Unit calibration, applying logistic regression to classify synthetic tumor scans."
 ---
 
 > **Scientific Scope Note:** This project is a synthetic proof-of-concept pipeline utilizing mathematical Shepp-Logan phantoms and simulated Radon projections to investigate the inverse physics of Computed Tomography and statistical feature extraction; it is designed for physical simulation and does not process clinical human patient datasets.

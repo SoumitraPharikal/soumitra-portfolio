@@ -1,17 +1,17 @@
 ---
-title: "Stochastic Simulation of Probabilistic Decay Pathways via Monte Carlo"
+title: "Discrete Monte Carlo Simulation of Stochastic Radioactive Decay"
 codeName: "MC-DECAY"
 subtitle: "Discrete Pseudo-Random Sampling, Poisson Statistics & Thermodynamic Fluctuation Scaling"
-period: "Jun 2025 – Jul 2025"
+period: "Jun 2025 - Jul 2025"
 category: "Computational Physics & Stochastic Modeling"
 primaryLanguage: "Python"
 techStack: ["Python", "NumPy", "SciPy", "Matplotlib", "Statistical Physics"]
-leadMetrics: "Ensemble sampling N₀ ∈ [10, 10⁴] · Fractional RMS σ_N / N₀ ∝ 1/√N₀"
+leadMetrics: "Ensemble sampling N₀ ∈ [10, 10⁴], Fractional RMS σ_N / N₀ ∝ 1/√N₀"
 featured: true
-hasSimulation: false
 repoUrl: "https://github.com/SoumitraPharikal"
 docsUrl: "https://github.com/SoumitraPharikal"
-order: 5
+order: 4
+summary: "Modeled stochastic decay trajectories across initial populations N0 in [10, 10^4] and quantified RMS deviations from the analytical exponential decay law."
 ---
 
 ## 01. Overview
@@ -22,7 +22,7 @@ A computational statistical physics and discrete simulation project engineered i
 
 ## 02. Motivation
 
-In introductory physics, nuclear and atomic decays are typically introduced as smooth, deterministic differential equations $\frac{dN}{dt} = -\lambda N$. In microscopic reality, however, decay is fundamentally a quantum mechanical probabilistic phenomenon governed by individual transition matrix elements. At small particle numbers ($N_0 \sim 10\text{–}100$), stochastic fluctuations dominate, leading to large relative deviations from continuous kinetics. This project investigates the thermodynamic limit ($N_0 \to \infty$) and validates the Central Limit Theorem and Poisson variance scaling through reproducible numerical experimentation.
+In introductory physics, nuclear and atomic decays are typically introduced as smooth, deterministic differential equations $\frac{dN}{dt} = -\lambda N$. In microscopic reality, however, decay is fundamentally a quantum mechanical probabilistic phenomenon governed by individual transition matrix elements. At small particle numbers ($N_0 \sim 10\text{-}100$), stochastic fluctuations dominate, leading to large relative deviations from continuous kinetics. This project investigates the thermodynamic limit ($N_0 \to \infty$) and validates the Central Limit Theorem and Poisson variance scaling through reproducible numerical experimentation.
 
 ---
 

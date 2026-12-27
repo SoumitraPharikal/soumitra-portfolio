@@ -1,1519 +1,223 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InteractivePhysicsPlate from '../components/InteractivePhysicsPlate.astro';
-import katex from 'katex';
-
-// Pre-render KaTeX Equations in frontmatter for zero-FOUC static HTML
-const eqDomainAstro = katex.renderToString(
-  'P_{\\text{LS}}(\\omega) = \\frac{1}{2\\sigma^2}\\left[\\frac{C^2}{C_0} + \\frac{S^2}{S_0}\\right]',
-  { displayMode: true, throwOnError: false }
-);
-
-const eqDomainAstrodynamics = katex.renderToString(
-  '\\ddot{\\mathbf{r}}_i = -G \\sum_{j \\ne i} \\frac{m_j(\\mathbf{r}_i - \\mathbf{r}_j)}{|\\mathbf{r}_i - \\mathbf{r}_j|^3} + \\mathbf{a}_{J_2}',
-  { displayMode: true, throwOnError: false }
-);
-
-const eqDomainRelativity = katex.renderToString(
-  '\\langle d | h \\rangle = 4\\,\\mathrm{Re}\\int_{f_{\\text{low}}}^{f_{\\text{high}}} \\frac{\\tilde{d}(f)\\tilde{h}^*(f)}{S_n(f)}\\,df, \\quad \\mathcal{H} = \\frac{1}{2}g^{\\mu\\nu}p_\\mu p_\\nu',
-  { displayMode: true, throwOnError: false }
-);
-
 ---
 
 <BaseLayout
-  title="Soumitra Pharikal | Academic Research & Computational Portfolio"
-  description="Personal academic and research portfolio of Soumitra Pharikal (IISER Berhampur). Observational astrophysics, orbital mechanics, optical wavefront analysis, and computational physics."
+  title="Soumitra Pharikal | Physics and Computational Astrophysics"
+  description="Academic portfolio of Soumitra Pharikal, Integrated BS-MS student in Physical Sciences (minor in Computer Science) at IISER Berhampur. Kerr geodesics, gravitational-wave inference, and observational CCD photometry."
 >
-  <div class="monograph-container">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Soumitra Pharikal</h1>
+      <p class="subtitle">
+        BS-MS Student in Physical Sciences (Minor: Computer Science), IISER Berhampur
+      </p>
+      <p class="inline-links hero-links">
+        <a href="mailto:24123@iiserbpr.ac.in">Email</a>
+        <span class="inline-sep" aria-hidden="true">|</span>
+        <a href="https://github.com/SoumitraPharikal" rel="noopener noreferrer">GitHub</a>
+        <span class="inline-sep" aria-hidden="true">|</span>
+        <a href="https://www.linkedin.com/in/soumitra-pharikal" rel="noopener noreferrer">LinkedIn</a>
+        <span class="inline-sep" aria-hidden="true">|</span>
+        <a href="/Soumitra_Pharikal_CV.pdf">CV (PDF)</a>
+      </p>
 
-    <!-- ====================================================================
-         SECTION 00: EDITORIAL HERO
-         ==================================================================== -->
-    <section class="hero-section" aria-label="Introduction & Academic Overview">
-      <!-- Haikei Generative Isochrone & Gravitational Potential Contour Mesh -->
-      <div class="haikei-contour-mesh" aria-hidden="true">
-        <svg viewBox="0 0 1000 600" fill="none" preserveAspectRatio="none">
-          <path d="M-50,150 C200,80 400,280 1050,120" stroke="currentColor" stroke-width="1" />
-          <path d="M-50,220 C250,160 500,360 1050,190" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" />
-          <path d="M-50,300 C300,240 600,440 1050,270" stroke="currentColor" stroke-width="1" />
-          <path d="M-50,390 C350,320 700,520 1050,360" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" />
-          <ellipse cx="580" cy="340" rx="220" ry="120" stroke="currentColor" stroke-width="0.8" />
-          <ellipse cx="580" cy="340" rx="360" ry="200" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6" />
-          <ellipse cx="580" cy="340" rx="500" ry="280" stroke="currentColor" stroke-width="0.6" />
-        </svg>
-      </div>
-      <div class="swiss-grid-12 hero-grid">
-        <!-- Columns 1–6: Narrative & Identity -->
-        <div class="col-6 hero-narrative reveal-up" style="--stagger-index: 1;">
-          <div class="hero-glass-plate border-beam-card">
-            <div class="hero-eyebrow">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span class="mono-badge">BS-MS PHYSICS &amp; CDS · IISER BERHAMPUR</span>
-            </div>
-
-            <h1 class="hero-headline">
-              Exploring physical systems through<br />
-              <span class="hero-typewriter-wrap typewriter-container"><span id="hero-typewriter" class="typewriter-text">stellar CCD photometry.</span><span class="typewriter-cursor" aria-hidden="true">|</span></span>
-            </h1>
-
-            <div class="hero-prose reading-measure">
-              <p class="lead">
-                Hi, I'm Soumitra, a third-year BS-MS student at IISER Berhampur majoring in Physics with a minor in Computational and Data Sciences. I develop Rust-based astrodynamics toolkits (ASTRA), model Kerr black hole geodesics and gravitational-wave parameters, and build observational CCD photometry pipelines.
-              </p>
-            </div>
-
-            <!-- Action Bar & Quick Links -->
-            <div class="hero-actions">
-              <a href="/research" class="editorial-btn primary">
-                Explore Research &amp; Projects <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="/projects" class="editorial-btn">
-                Inspect Code &amp; Projects <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <div class="hero-meta-strip hairline-top">
-              <div class="meta-item">
-                <span class="meta-index">CURRICULUM</span>
-                <a href="/cv" class="editorial-link">Curriculum Vitae (CV) ↗</a>
-              </div>
-              <div class="meta-item">
-                <span class="meta-index">COURSE NOTES</span>
-                <a href="/writing" class="editorial-link">LaTeX Course Notes ↗</a>
-              </div>
-              <div class="meta-item">
-                <span class="meta-index">STATION</span>
-                <span class="mono-text">Berhampur, Odisha [19.200° N, 84.835° E]</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Columns 7–12: Interactive Physics Instrument -->
-        <div class="col-6 hero-instrument no-tilt reveal-up" style="--stagger-index: 3;">
-          <InteractivePhysicsPlate />
-        </div>
-      </div>
-    </section>
-
-    <div class="haikei-wave-divider reveal-line" style="--stagger-index: 2;" aria-hidden="true">
-      <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="waveH1" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35" />
-            <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#A855F7" stop-opacity="0.4" />
-          </linearGradient>
-          <linearGradient id="waveH2" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#10B981" stop-opacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d="M0,24 C200,8 400,38 600,18 C800,2 1000,38 1200,20 L1200,48 L0,48 Z" fill="url(#waveH1)"></path>
-        <path d="M0,32 C250,44 500,16 750,34 C950,48 1100,24 1200,30 L1200,48 L0,48 Z" fill="url(#waveH2)"></path>
-      </svg>
+      <p>
+        I am a third-year Integrated BS-MS student in the Department of Physical Sciences at the Indian Institute of Science Education and Research (IISER) Berhampur, with a minor in Computer Science. My work sits at the intersection of theoretical and computational astrophysics, numerical relativity, and observational time-domain astronomy.
+      </p>
+      <p>
+        Recent projects include an 8D Hamiltonian Kerr geodesic ray-tracing integrator, a Whittle-likelihood Bayesian parameter-estimation pipeline for gravitational-wave strain data, and a Rust astrodynamics toolkit developed in collaboration with mentors at IUCAA. In summer 2026, I worked at the Indian Centre for Space Physics (ICSP), Kolkata, on CCD PSF photometry and variable-star period analysis of the Galactic open cluster IC 1369.
+      </p>
     </div>
 
-    <!-- ====================================================================
-         SECTION 01: RESEARCH ARCHITECTURE & INTELLECTUAL FOCUS
-         ==================================================================== -->
-    <section class="section-container" id="domains-section" aria-label="Research Domains">
-      <div class="section-header-block reveal-up" style="--stagger-index: 1;">
-        <span class="meta-index">§ 01 / RESEARCH FOCUS</span>
-        <h2 class="section-title">Core Investigative Domains</h2>
-        <p class="section-subtitle reading-measure text-secondary">
-          Bridging empirical observational reduction pipelines, high-performance astrodynamics simulation, and inverse mathematical physics.
-        </p>
-      </div>
-
-      <div class="swiss-grid-12 domains-grid">
-        <!-- 01 // ASTROPHYSICS -->
-        <div class="col-4 domain-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" style="--stagger-index: 2;">
-          <div class="domain-header">
-            <span class="domain-code mono">01 // ASTROPHYSICS</span>
-            <span class="domain-period mono">OBSERVATIONAL ASTRONOMY</span>
-          </div>
-          <h3 class="domain-title">Variable Star Photometry &amp; Exoplanetary Transits</h3>
-          <p class="domain-desc text-secondary">
-            Time-domain stellar variability analysis, point-spread-function (PSF) crowded-field deblending, non-parametric periodogram power spectra, and PARSEC theoretical isochrone CMD fitting.
-          </p>
-          <div class="domain-math-box">
-            <div set:html={eqDomainAstro} />
-          </div>
-          <div class="domain-footer hairline-top">
-            <div class="pipeline-chips-wrap">
-              <span class="meta-index pipeline-label">PIPELINE:</span>
-              <div class="pipeline-chips">
-                <span class="pipeline-chip mono" style="--chip-index: 0;">PYTHON</span>
-                <span class="pipeline-chip mono" style="--chip-index: 1;">ASTROPY</span>
-                <span class="pipeline-chip mono" style="--chip-index: 2;">PHOTUTILS</span>
-                <span class="pipeline-chip mono" style="--chip-index: 3;">DAOPHOT II</span>
-                <span class="pipeline-chip mono" style="--chip-index: 4;">PARSEC</span>
-              </div>
-            </div>
-            <div class="domain-actions-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="1" title="Load IC 1369 Light Curve in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/research#ic1369" class="domain-link">View Research Record →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 // ASTRODYNAMICS & SIMULATION -->
-        <div class="col-4 domain-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" style="--stagger-index: 3;">
-          <div class="domain-header">
-            <span class="domain-code mono">02 // ASTRODYNAMICS</span>
-            <span class="domain-period mono">HIGH-PERFORMANCE COMPUTE</span>
-          </div>
-          <h3 class="domain-title">ASTRA: Orbital Propagation &amp; Symplectic Solvers</h3>
-          <p class="domain-desc text-secondary">
-            Hamiltonian N-body gravitational dynamics, canonical symplectic phase-space integration, zonal harmonic J₂ oblateness perturbations, and satellite TLE propagation.
-          </p>
-          <div class="domain-math-box">
-            <div set:html={eqDomainAstrodynamics} />
-          </div>
-          <div class="domain-footer hairline-top">
-            <div class="pipeline-chips-wrap">
-              <span class="meta-index pipeline-label">PIPELINE:</span>
-              <div class="pipeline-chips">
-                <span class="pipeline-chip mono" style="--chip-index: 0;">RUST</span>
-                <span class="pipeline-chip mono" style="--chip-index: 1;">SIMD</span>
-                <span class="pipeline-chip mono" style="--chip-index: 2;">YOSHIDA SYMPLECTIC</span>
-                <span class="pipeline-chip mono" style="--chip-index: 3;">DOP853</span>
-                <span class="pipeline-chip mono" style="--chip-index: 4;">SGP4</span>
-              </div>
-            </div>
-            <div class="domain-actions-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="2" title="Load N-Body Dynamics in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/astra-rust-toolkit" class="domain-link">View ASTRA Project →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 // NUMERICAL RELATIVITY & GW INFERENCE -->
-        <div class="col-4 domain-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" style="--stagger-index: 4;">
-          <div class="domain-header">
-            <span class="domain-code mono">03 // NUMERICAL RELATIVITY</span>
-            <span class="domain-period mono">GRAVITATIONAL PHYSICS</span>
-          </div>
-          <h3 class="domain-title">Numerical Relativity &amp; GW Inference</h3>
-          <p class="domain-desc text-secondary">
-            Kerr metric canonical geodesic integration, continuous-to-discrete Fourier scaling, matched-filtering, and Bayesian parameter estimation.
-          </p>
-          <div class="domain-math-box">
-            <div set:html={eqDomainRelativity} />
-          </div>
-          <div class="domain-footer hairline-top">
-            <div class="pipeline-chips-wrap">
-              <span class="meta-index pipeline-label">PIPELINE:</span>
-              <div class="pipeline-chips">
-                <span class="pipeline-chip mono" style="--chip-index: 0;">PYTHON</span>
-                <span class="pipeline-chip mono" style="--chip-index: 1;">SCIPY</span>
-                <span class="pipeline-chip mono" style="--chip-index: 2;">PYCBC</span>
-                <span class="pipeline-chip mono" style="--chip-index: 3;">BILBY</span>
-                <span class="pipeline-chip mono" style="--chip-index: 4;">HAMILTONIAN</span>
-              </div>
-            </div>
-            <div class="domain-actions-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="2" title="Load Kerr Geodesic Dynamics in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/kerr-black-hole-geodesics" class="domain-link">View Relativity Project →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="haikei-wave-divider reveal-line" style="--stagger-index: 1;" aria-hidden="true">
-      <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="waveH3" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#10B981" stop-opacity="0.3" />
-            <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#6366F1" stop-opacity="0.35" />
-          </linearGradient>
-          <linearGradient id="waveH4" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d="M0,20 C220,38 450,10 700,28 C920,44 1080,18 1200,26 L1200,48 L0,48 Z" fill="url(#waveH3)"></path>
-        <path d="M0,30 C280,16 540,42 800,22 C1020,8 1120,32 1200,28 L1200,48 L0,48 Z" fill="url(#waveH4)"></path>
-      </svg>
+    <div class="hero-photo">
+      <img
+        src="/assets/portrait.webp"
+        alt="Portrait of Soumitra Pharikal"
+        width="168"
+        height="184"
+        decoding="async"
+        class="portrait-img"
+      />
     </div>
+  </section>
 
-    <!-- ====================================================================
-         SECTION 02: 2x2 BENTO GRID: 4 FEATURED TECHNICAL PROJECTS
-         ==================================================================== -->
-    <section class="section-container" id="projects-section" aria-label="Featured Technical Projects">
-      <div class="section-header-block reveal-up" style="--stagger-index: 1;">
-        <span class="meta-index">§ 02 / SELECTED PROJECTS</span>
-        <h2 class="section-title">Featured Research &amp; Computational Projects</h2>
-        <p class="section-subtitle reading-measure text-secondary">
-          Flagship scientific computing, numerical relativity, and observational astrophysics projects with complete physical models, numerical algorithms, and reproducible pipelines.
-        </p>
-      </div>
+  <section class="section" aria-labelledby="interests-heading">
+    <h2 id="interests-heading">Research Interests</h2>
+    <ul class="interests-list">
+      <li>
+        <strong>Theoretical and Computational Astrophysics:</strong> general relativity, strong-field dynamics around Kerr black holes, numerical relativity, gravitational-wave data analysis, and Bayesian inference.
+      </li>
+      <li>
+        <strong>Observational and Statistical Astronomy:</strong> stellar populations, Galactic open clusters, CCD/PSF photometry, variable-star characterization, and time-domain astronomy.
+      </li>
+    </ul>
+  </section>
 
-      <!-- 2x2 Bento Grid -->
-      <div class="monographs-bento-grid reveal-up" style="--stagger-index: 2;">
-        <!-- Card 1: IC 1369 Photometry (Bento 7-Col) -->
-        <article class="bento-card col-bento-7 hairline-box spotlight-card interactive-row corner-crosshair border-beam-card">
-          <div class="bento-card-header">
-            <div class="bento-tags mono">
-              <span class="bento-num text-signal">01</span>
-              <span class="bento-domain">OBSERVATIONAL ASTROPHYSICS</span>
-            </div>
-            <div class="bento-header-right">
-              <div class="bento-sparkline-wrap" title="Phase-Folded Eclipsing Binary Light Curve Dip">
-                <img src="/thumbnails/projects/ic1369.png" alt="Variable Star Photometry &amp; Isochronal Age of IC 1369" class="bento-custom-thumb" loading="lazy" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-                <svg class="bento-sparkline" viewBox="0 0 96 40" width="96" height="40" aria-hidden="true">
-                  <path d="M 4 12 L 26 12 Q 36 12 42 28 Q 48 35 54 28 Q 60 12 70 12 L 92 12" fill="none" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" />
-                  <circle cx="48" cy="33" r="2.5" fill="var(--accent-secondary)" />
-                </svg>
-              </div>
-              <span class="bento-period mono text-tertiary">ICSP KOLKATA · 2026</span>
-            </div>
-          </div>
-
-          <h3 class="bento-card-title">
-            <a href="/projects/ic-1369-photometry-pipeline" class="title-link no-underline">
-              Variable Star Photometry &amp; Isochronal Age of IC 1369
-            </a>
-          </h3>
-
-          <p class="bento-card-desc text-secondary">
-            Reduction of 814 time-series CCD frames using DAOPHOT point-spread-function extraction, 
-            Lomb-Scargle periodograms, and PARSEC isochrone CMD fitting for open cluster IC 1369.
+  <section class="section" aria-labelledby="selected-heading">
+    <h2 id="selected-heading">Selected Research and Code</h2>
+    <ul class="record-list">
+      <li class="record-item">
+        <div class="date-col">Mar 2026 - Aug 2026</div>
+        <div class="record-body">
+          <h3>KERR-GEO: Kerr Geodesic Integration and Numerical Orbital Dynamics</h3>
+          <p>
+            8D canonical Hamiltonian geodesic ray-tracing integrator in Boyer-Lindquist coordinates around spinning Kerr black holes, validated against 100-digit arbitrary-precision benchmarks for Carter-constant conservation.
           </p>
-
-          <div class="quant-result-strip mono">
-            <span class="quant-chip"><span class="quant-dot dot-cyan"></span>814 CCD Frames</span>
-            <span class="quant-chip"><span class="quant-dot dot-gold"></span>P = 1.4820 d</span>
-            <span class="quant-chip"><span class="quant-dot dot-amber"></span>σ_phot ≤ 0.014 mag</span>
-          </div>
-
-          <div class="bento-card-footer hairline-top">
-            <div class="pipeline-chips">
-              <span class="pipeline-chip mono" style="--chip-index: 0;">PYTHON</span>
-              <span class="pipeline-chip mono" style="--chip-index: 1;">ASTROPY</span>
-              <span class="pipeline-chip mono" style="--chip-index: 2;">DAOPHOT</span>
-              <span class="pipeline-chip mono" style="--chip-index: 3;">PARSEC</span>
-            </div>
-            <div class="bento-cta-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="1" title="Load IC 1369 Light Curve in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/ic-1369-photometry-pipeline" class="editorial-btn">
-                View Project <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: ASTRA Rust Toolkit (Bento 5-Col) -->
-        <article class="bento-card col-bento-5 hairline-box spotlight-card interactive-row corner-crosshair">
-          <div class="bento-card-header">
-            <div class="bento-tags mono">
-              <span class="bento-num text-signal">02</span>
-              <span class="bento-domain">ASTRODYNAMICS &amp; SIMULATION</span>
-            </div>
-            <div class="bento-header-right">
-              <div class="bento-sparkline-wrap" title="Precessing Elliptical Keplerian Orbits">
-                <img src="/thumbnails/projects/astra.png" alt="ASTRA: High-Performance Rust Astrodynamics Toolkit" class="bento-custom-thumb" loading="lazy" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-                <svg class="bento-sparkline" viewBox="0 0 96 40" width="96" height="40" aria-hidden="true">
-                  <ellipse cx="48" cy="20" rx="36" ry="14" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" transform="rotate(-15 48 20)" opacity="0.85" />
-                  <ellipse cx="48" cy="20" rx="26" ry="9" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="2 3" transform="rotate(18 48 20)" opacity="0.6" />
-                  <circle cx="48" cy="20" r="2.5" fill="var(--accent-primary)" />
-                  <circle cx="20" cy="14" r="2" fill="var(--accent-secondary)" />
-                </svg>
-              </div>
-              <span class="bento-period mono text-tertiary">RUST ENGINE · 2026</span>
-            </div>
-          </div>
-
-          <h3 class="bento-card-title">
-            <a href="/projects/astra-rust-toolkit" class="title-link no-underline">
-              ASTRA: High-Performance Rust Astrodynamics Toolkit
-            </a>
-          </h3>
-
-          <p class="bento-card-desc text-secondary">
-            Deterministic N-body orbital propagation using Yoshida symplectic integrators preserving Hamiltonian energy to ΔE/E₀ &lt; 10⁻¹² over 10⁶ steps, J₂ oblateness perturbations, and SGP4 propagation.
+          <p class="record-links">
+            <a href="https://github.com/SoumitraPharikal/Kerr-Geodesic-Integrator" rel="noopener noreferrer">[Code]</a>
+            <a href="https://kerr-geodesic-integrator.vercel.app/" rel="noopener noreferrer">[Live Demo]</a>
+            <a href="/projects/kerr-black-hole-geodesics/">[Details]</a>
           </p>
-
-          <div class="quant-result-strip mono">
-            <span class="quant-chip"><span class="quant-dot dot-cyan"></span>ΔE/E₀ &lt; 10⁻¹²</span>
-            <span class="quant-chip"><span class="quant-dot dot-gold"></span>10⁶ Steps</span>
-            <span class="quant-chip"><span class="quant-dot dot-amber"></span>Yoshida 6th-Order</span>
-          </div>
-
-          <div class="bento-card-footer hairline-top">
-            <div class="pipeline-chips">
-              <span class="pipeline-chip mono" style="--chip-index: 0;">RUST</span>
-              <span class="pipeline-chip mono" style="--chip-index: 1;">SIMD</span>
-              <span class="pipeline-chip mono" style="--chip-index: 2;">YOSHIDA</span>
-              <span class="pipeline-chip mono" style="--chip-index: 3;">SGP4</span>
-            </div>
-            <div class="bento-cta-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="2" title="Load ASTRA N-Body Dynamics in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/astra-rust-toolkit" class="editorial-btn">
-                View Project <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3: Radon CT Tumour Detection (Bento 5-Col) -->
-        <article class="bento-card col-bento-5 hairline-box spotlight-card interactive-row corner-crosshair">
-          <div class="bento-card-header">
-            <div class="bento-tags mono">
-              <span class="bento-num text-signal">03</span>
-              <span class="bento-domain">COMPUTATIONAL TOMOGRAPHY</span>
-            </div>
-            <div class="bento-header-right">
-              <div class="bento-sparkline-wrap" title="Radon Sinogram Inversion Rays">
-                <img src="/thumbnails/projects/radon-ct.png" alt="Physics-Informed Synthetic CT Reconstruction &amp; Lesion Classification" class="bento-custom-thumb" loading="lazy" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-                <svg class="bento-sparkline" viewBox="0 0 96 40" width="96" height="40" aria-hidden="true">
-                  <circle cx="48" cy="20" r="14" fill="none" stroke="var(--accent-primary)" stroke-width="1.3" opacity="0.5" stroke-dasharray="3 2" />
-                  <ellipse cx="48" cy="20" rx="6" ry="4" fill="var(--accent-primary)" opacity="0.3" />
-                  <line x1="12" y1="8" x2="84" y2="32" stroke="var(--accent-secondary)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="12" y1="32" x2="84" y2="8" stroke="var(--accent-primary)" stroke-width="1.2" opacity="0.85" />
-                  <line x1="48" y1="4" x2="48" y2="36" stroke="var(--accent-primary)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5" />
-                </svg>
-              </div>
-              <span class="bento-period mono text-tertiary">ALGEBRAIC INVERSION · 2025</span>
-            </div>
-          </div>
-
-          <h3 class="bento-card-title">
-            <a href="/projects/ct-imaging-tumour-detection" class="title-link no-underline">
-              Physics-Informed Synthetic CT Reconstruction &amp; Lesion Classification
-            </a>
-          </h3>
-
-          <p class="bento-card-desc text-secondary">
-            Continuous Radon projection transforms, 2D slice-wise Filtered Back-Projection (FBP) with Ram-Lak ramp frequency filtering, 
-            and Hounsfield Unit neoplasm segmentation on synthetic Shepp-Logan phantoms.
-          </p>
-
-          <div class="quant-result-strip mono">
-            <span class="quant-chip"><span class="quant-dot dot-cyan"></span>180° Sinogram Sweep</span>
-            <span class="quant-chip"><span class="quant-dot dot-gold"></span>Ram-Lak FBP</span>
-            <span class="quant-chip"><span class="quant-dot dot-amber"></span>HU Segmentation</span>
-          </div>
-
-          <div class="bento-card-footer hairline-top">
-            <div class="pipeline-chips">
-              <span class="pipeline-chip mono" style="--chip-index: 0;">NUMPY</span>
-              <span class="pipeline-chip mono" style="--chip-index: 1;">SCIPY</span>
-              <span class="pipeline-chip mono" style="--chip-index: 2;">SKIMAGE</span>
-              <span class="pipeline-chip mono" style="--chip-index: 3;">RADON FBP</span>
-            </div>
-            <div class="bento-cta-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="3" title="Load Radon Reconstruction in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/ct-imaging-tumour-detection" class="editorial-btn">
-                View Project <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Kerr Geodesic Integration (Bento 7-Col) -->
-        <article class="bento-card col-bento-7 hairline-box spotlight-card interactive-row corner-crosshair">
-          <div class="bento-card-header">
-            <div class="bento-tags mono">
-              <span class="bento-num text-signal">04</span>
-              <span class="bento-domain">NUMERICAL RELATIVITY</span>
-            </div>
-            <div class="bento-header-right">
-              <div class="bento-sparkline-wrap" title="Kerr Black Hole Ergosphere and Photon Frame-Dragging Trajectory">
-                <img src="/thumbnails/projects/kerr.png" alt="Kerr Geodesic Integration and Numerical Orbital Dynamics" class="bento-custom-thumb" loading="lazy" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-                <svg class="bento-sparkline" viewBox="0 0 96 40" width="96" height="40" aria-hidden="true">
-                  <!-- Ergosphere & Horizon -->
-                  <ellipse cx="48" cy="20" rx="22" ry="15" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.7" />
-                  <circle cx="48" cy="20" r="8" fill="var(--bg-recessed, #070A10)" stroke="var(--border-strong)" stroke-width="1.2" />
-                  <!-- Frame-dragged geodesic curve -->
-                  <path d="M 8 32 C 30 32, 42 28, 46 24 C 50 18, 52 12, 48 8 C 44 4, 38 12, 44 22 C 48 28, 65 32, 88 34" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="48" cy="20" r="1.5" fill="var(--accent-amber)" />
-                </svg>
-              </div>
-              <span class="bento-period mono text-tertiary">KERR SPHEROID · NOV 2026</span>
-            </div>
-          </div>
-
-          <h3 class="bento-card-title">
-            <a href="/projects/kerr-black-hole-geodesics" class="title-link no-underline">
-              Kerr Geodesic Integration and Numerical Orbital Dynamics
-            </a>
-          </h3>
-
-          <p class="bento-card-desc text-secondary">
-            Hamiltonian ray tracing in Boyer–Lindquist coordinates, exact contravariant metric derivatives, Carter constant conservation, and 100-digit decimal benchmarks for circular photon orbits.
-          </p>
-
-          <div class="quant-result-strip mono">
-            <span class="quant-chip"><span class="quant-dot dot-cyan"></span>ΔQ/Q₀ &lt; 10⁻¹⁴</span>
-            <span class="quant-chip"><span class="quant-dot dot-gold"></span>Halley 100-Digit Benchmark</span>
-            <span class="quant-chip"><span class="quant-dot dot-amber"></span>|b_ph| &lt; 67 ε_mach</span>
-          </div>
-
-          <div class="bento-card-footer hairline-top">
-            <div class="pipeline-chips">
-              <span class="pipeline-chip mono" style="--chip-index: 0;">PYTHON</span>
-              <span class="pipeline-chip mono" style="--chip-index: 1;">SCIPY</span>
-              <span class="pipeline-chip mono" style="--chip-index: 2;">HAMILTONIAN</span>
-              <span class="pipeline-chip mono" style="--chip-index: 3;">CARTER CONSTANT</span>
-              <span class="pipeline-chip mono" style="--chip-index: 4;">HALLEY METHOD</span>
-            </div>
-            <div class="bento-cta-group">
-              <button type="button" class="load-in-lab-btn mono" data-sim-mode="2" title="Load Kerr Geodesic Simulation in Interactive Physics Lab">Load in Lab ↑</button>
-              <a href="/projects/kerr-black-hole-geodesics" class="editorial-btn">
-                View Project <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 5: Quantum Uncertainty & Wave Packets (Bento Full-Width) -->
-        <article class="bento-card col-bento-full hairline-box spotlight-card interactive-row corner-crosshair">
-          <div class="bento-card-header">
-            <div class="bento-tags mono">
-              <span class="bento-num text-signal">05</span>
-              <span class="bento-domain">QUANTUM MECHANICS &amp; SPECTRAL METHODS</span>
-            </div>
-            <div class="bento-header-right">
-              <div class="bento-sparkline-wrap" title="Gaussian Wave Packet Conjugate Uncertainty Invariant">
-                <img src="/thumbnails/projects/quantum-fft.png" alt="Computational Study of the Quantum Uncertainty Principle via Wave Packets &amp; Fourier Analysis" class="bento-custom-thumb" loading="lazy" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-                <svg class="bento-sparkline" viewBox="0 0 96 40" width="96" height="40" aria-hidden="true">
-                  <path d="M 4 20 C 24 20, 32 5, 48 5 C 64 5, 72 20, 92 20" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.8" />
-                  <path d="M 4 20 C 24 20, 32 35, 48 35 C 64 35, 72 20, 92 20" fill="none" stroke="var(--accent-primary)" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.8" />
-                  <path d="M 12 20 Q 24 20, 30 14 T 38 26 T 44 8 T 48 32 T 52 8 T 58 26 T 66 14 Q 72 20, 84 20" fill="none" stroke="var(--accent-secondary)" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="48" cy="8" r="2" fill="var(--accent-primary)" />
-                  <circle cx="48" cy="32" r="2" fill="var(--accent-primary)" />
-                </svg>
-              </div>
-              <span class="bento-period mono text-tertiary">JUL 2025 · PRESENT</span>
-            </div>
-          </div>
-
-          <h3 class="bento-card-title">
-            <a href="/projects/quantum-uncertainty-wavepackets" class="title-link no-underline">
-              Computational Study of the Quantum Uncertainty Principle via Wave Packets &amp; Fourier Analysis
-            </a>
-          </h3>
-
-          <p class="bento-card-desc text-secondary">
-            Continuous Gaussian wave packet duality, discrete and continuous Fast Fourier Transform (FFT) spectral mapping, and rigorous numerical verification of the Robertson-Schrödinger conjugate variance bound Δx·Δp ≥ ℏ/2 across varying packet widths.
-          </p>
-
-          <div class="quant-result-strip mono">
-            <span class="quant-chip"><span class="quant-dot dot-cyan"></span>Δx·Δp ≥ ℏ/2 Verified</span>
-            <span class="quant-chip"><span class="quant-dot dot-gold"></span>FFT Conjugate Duality</span>
-            <span class="quant-chip"><span class="quant-dot dot-amber"></span>Gaussian Simulator</span>
-          </div>
-
-          <div class="bento-card-footer hairline-top">
-            <div class="pipeline-chips">
-              <span class="pipeline-chip mono" style="--chip-index: 0;">PYTHON</span>
-              <span class="pipeline-chip mono" style="--chip-index: 1;">NUMPY</span>
-              <span class="pipeline-chip mono" style="--chip-index: 2;">SCIPY FFT</span>
-              <span class="pipeline-chip mono" style="--chip-index: 3;">SPECTRAL METHODS</span>
-            </div>
-            <div class="bento-cta-group">
-              <a href="/projects/quantum-uncertainty-wavepackets" class="editorial-btn">
-                View Project <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="projects-archive-portal mono reveal-up" style="--stagger-index: 3; text-align: center; margin-top: var(--space-6);">
-        <a href="/projects" class="editorial-btn primary" style="display: inline-flex;">
-          Explore All Computational &amp; Relativity Projects in Archive →
-        </a>
-      </div>
-    </section>
-
-    <div class="haikei-wave-divider reveal-line" style="--stagger-index: 1;" aria-hidden="true">
-      <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="waveH3" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#10B981" stop-opacity="0.3" />
-            <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#6366F1" stop-opacity="0.35" />
-          </linearGradient>
-          <linearGradient id="waveH4" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.25" />
-            <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d="M0,20 C220,38 450,10 700,28 C920,44 1080,18 1200,26 L1200,48 L0,48 Z" fill="url(#waveH3)"></path>
-        <path d="M0,30 C280,16 540,42 800,22 C1020,8 1120,32 1200,28 L1200,48 L0,48 Z" fill="url(#waveH4)"></path>
-      </svg>
-    </div>
-
-    <!-- ====================================================================
-         SECTION 03: ACADEMIC HIGHLIGHTS & QUICK PORTALS BENTO
-         ==================================================================== -->
-    <section class="section-container" id="highlights-section" aria-label="Academic Highlights and Portals">
-      <div class="section-header-block reveal-up" style="--stagger-index: 1;">
-        <span class="meta-index">§ 03 / SCHOLASTIC RECOGNITION &amp; QUICK PORTALS</span>
-        <h2 class="section-title">Academic Highlights &amp; Curricular Portals</h2>
-        <p class="section-subtitle reading-measure text-secondary">
-          Scholastic examination merits, national olympiad qualifications, and direct navigation portals across research, course notes, and campus leadership.
-        </p>
-      </div>
-
-      <div class="swiss-grid-12 bento-portals-layout reveal-up" style="--stagger-index: 2;">
-        <!-- Left 7 Columns: 3 Verified Examination Merit Cards -->
-        <div class="col-7 merit-stack">
-          <!-- Merit 1: NGPE 2026 -->
-          <div class="merit-box hairline-box spotlight-card interactive-row">
-            <div class="merit-head mono">
-              <span class="merit-badge text-gold">RANK 01 // INSTITUTE MERIT LIST</span>
-              <span class="merit-year text-tertiary">2026</span>
-            </div>
-            <h3 class="merit-title">National Graduate Physics Examination (NGPE 2026)</h3>
-            <p class="merit-desc text-secondary">
-              Ranked 1st on the Institute-Wide Merit List at IISER Berhampur in the premier national competitive examination conducted by the Indian Association of Physics Teachers (IAPT).
-            </p>
-          </div>
-
-          <!-- Merit 2: INAO 2022 -->
-          <div class="merit-box hairline-box spotlight-card interactive-row">
-            <div class="merit-head mono">
-              <span class="merit-badge text-accent">NATIONAL OLYMPIAD // STAGE 2 QUALIFIED</span>
-              <span class="merit-year text-tertiary">2022</span>
-            </div>
-            <h3 class="merit-title">Indian National Astronomy Olympiad (INAO 2022)</h3>
-            <p class="merit-desc text-secondary">
-              Qualified for Stage 2 (IOAA Selection) by ranking among the Top 256 students nationwide in the Indian Olympiad Qualifier in Astronomy (IOQA 2021–22).
-            </p>
-          </div>
-
-          <!-- Merit 3: PRMO 2019–20 -->
-          <div class="merit-box hairline-box spotlight-card interactive-row">
-            <div class="merit-head mono">
-              <span class="merit-badge text-signal">MATHEMATICAL MERIT // TOP 300 NATIONWIDE</span>
-              <span class="merit-year text-tertiary">2019 – 2020</span>
-            </div>
-            <h3 class="merit-title">Pre-Regional Mathematical Olympiad (PRMO)</h3>
-            <p class="merit-desc text-secondary">
-              Qualified Stage 1 of the International Mathematical Olympiad (IMO) selection pipeline; placed within the Top 300 nationwide across secondary standards.
-            </p>
-          </div>
         </div>
+      </li>
 
-        <!-- Right 5 Columns: 3 Quick Portals -->
-        <div class="col-5 portals-stack">
-          <!-- Portal 1 -->
-          <a href="/research" class="portal-card hairline-box spotlight-card interactive-row no-underline">
-            <div class="portal-icon-row">
-              <span class="portal-index mono text-gold">PORTAL // 01</span>
-              <span class="portal-arrow mono">↗</span>
-            </div>
-            <h3 class="portal-title">Research Experience &amp; Internships</h3>
-            <p class="portal-desc text-secondary">
-              Verified record of observational research at ICSP Kolkata, UH Manoa collaborations, and theoretical physics explorations.
-            </p>
-            <span class="portal-action mono text-accent">Enter Research Experience →</span>
-          </a>
-
-          <!-- Portal 2 -->
-          <a href="/writing" class="portal-card hairline-box spotlight-card interactive-row no-underline">
-            <div class="portal-icon-row">
-              <span class="portal-index mono text-gold">PORTAL // 02</span>
-              <span class="portal-arrow mono">↗</span>
-            </div>
-            <h3 class="portal-title">LaTeX Course Notes</h3>
-            <p class="portal-desc text-secondary">
-              Comprehensive lecture and revision notes across Quantum Mechanics, Thermal Physics, Classical Mechanics, Mathematical Methods, and Data Structures.
-            </p>
-            <span class="portal-action mono text-accent">Browse Course Notes →</span>
-          </a>
-
-          <!-- Portal 3 -->
-          <a href="/leadership" class="portal-card hairline-box spotlight-card interactive-row no-underline">
-            <div class="portal-icon-row">
-              <span class="portal-index mono text-gold">PORTAL // 03</span>
-              <span class="portal-arrow mono">↗</span>
-            </div>
-            <h3 class="portal-title">Leadership &amp; Campus Service</h3>
-            <p class="portal-desc text-secondary">
-              Led Pixophiles Photography Club (Best Club Award 2026), coordinated telescope sessions in Naxatra, and serve on the Science Subcouncil.
-            </p>
-            <span class="portal-action mono text-accent">View Leadership Archive →</span>
-          </a>
+      <li class="record-item">
+        <div class="date-col">Aug 2026 - Nov 2026</div>
+        <div class="record-body">
+          <h3>GW-INFERENCE: Gravitational-Wave Matched Filtering and Bayesian PE</h3>
+          <p>
+            Matched-filtering and Whittle-likelihood Bayesian parameter-estimation pipeline using Parseval-conserving Fourier conventions and Welch PSD estimators, validated on GWOSC detector strain data (GW150914 and GW170817) with a 522-test verification suite.
+          </p>
+          <p class="record-links">
+            <a href="https://github.com/SoumitraPharikal/GW-matched-filtering-and-baysian-interference" rel="noopener noreferrer">[Code]</a>
+            <a href="https://gwlab.vercel.app/" rel="noopener noreferrer">[Live Demo]</a>
+            <a href="/projects/gravitational-wave-parameter-estimation/">[Details]</a>
+          </p>
         </div>
-      </div>
-    </section>
+      </li>
 
-  </div>
+      <li class="record-item">
+        <div class="date-col">Jun 2026 - Aug 2026</div>
+        <div class="record-body">
+          <h3>CCD Photometry and Variable Star Study of IC 1369</h3>
+          <p>
+            Summer research internship at ICSP Kolkata with Dr. Devendra Bisht. Reduced 814 R-band CCD frames from the 0.61 m VASISTHA telescope using DAOPHOT PSF photometry, Lomb-Scargle periodograms, phase-folding, and PARSEC isochrone fitting.
+          </p>
+          <p class="record-links">
+            <a href="/projects/ic-1369-photometry-pipeline/">[Details]</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="record-item">
+        <div class="date-col">May 2026 - Present</div>
+        <div class="record-body">
+          <h3>ASTRA: Astrodynamics Simulation Toolkit in Rust</h3>
+          <p>
+            Open-source research collaboration mentored by Aman Kumar (IUCAA), developing and testing numerical astrodynamics and orbital-mechanics simulation modules in Rust for astronomical propagation workflows.
+          </p>
+          <p class="record-links">
+            <a href="https://github.com/SoumitraPharikal/astra-rs" rel="noopener noreferrer">[Code]</a>
+            <a href="/projects/astra-rust-toolkit/">[Details]</a>
+          </p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="section-more">
+      <a href="/research/">Full research history and projects</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="recognition-heading">
+    <h2 id="recognition-heading">Schools, Conferences, and Recognition</h2>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th style="width: 11rem;">Date</th>
+          <th>Event or Recognition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date-col">Dec 2026</td>
+          <td>Radio Astronomy Winter School (RAWS 2026), IUCAA and NCRA-TIFR, Pune (selected participant)</td>
+        </tr>
+        <tr>
+          <td class="date-col">Oct 2026</td>
+          <td>Testing Aspects of General Relativity-V (TAGR-V), gravitational-wave and strong-field GR talks</td>
+        </tr>
+        <tr>
+          <td class="date-col">2026</td>
+          <td>Institute Rank 1, NGPE 2026, IISER Berhampur merit list (IAPT)</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td>Sagan Summer Workshop 2025, Online (exoplanet science and observational data analysis)</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td>UC Berkeley REYES STEM Programme, Online (particle/nuclear physics and wave-optics project)</td>
+        </tr>
+        <tr>
+          <td class="date-col">2022</td>
+          <td>INAO 2022 Qualifier (Stage 2 of IOAA), Top 256 nationwide in IOQA 2021-22 (IAPT)</td>
+        </tr>
+        <tr>
+          <td class="date-col">2020</td>
+          <td>PRMO 2019-20 Qualifier, Top 300 nationwide across Classes 8-12 (MTA(I))</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 </BaseLayout>
 
-<script>
-  // Hero Typewriter Engine
-  function initHeroTypewriter() {
-    const target = document.getElementById('hero-typewriter');
-    if (!target) return;
-
-    const phrases = [
-      "stellar CCD photometry.",
-      "Kerr black hole geodesics.",
-      "gravitational-wave inference.",
-      "Rust-based astrodynamics."
-    ];
-
-    let phraseIdx = 0;
-    const el = target as HTMLElement;
-    let charIdx = phrases[0].length;
-    let isDeleting = true;
-    let timer: number = 0;
-
-    function tick() {
-      const current = phrases[phraseIdx];
-      if (isDeleting) {
-        charIdx--;
-        el.textContent = current.substring(0, charIdx);
-        if (charIdx <= 0) {
-          isDeleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
-          timer = window.setTimeout(tick, 400);
-          return;
-        }
-        timer = window.setTimeout(tick, 35);
-      } else {
-        charIdx++;
-        el.textContent = current.substring(0, charIdx);
-        if (charIdx >= current.length) {
-          isDeleting = true;
-          timer = window.setTimeout(tick, 1800); // Hold for 1.8s
-          return;
-        }
-        timer = window.setTimeout(tick, 60);
-      }
-    }
-
-    timer = window.setTimeout(tick, 2500);
-
-    document.addEventListener('astro:before-swap', () => {
-      clearTimeout(timer);
-    }, { once: true });
-  }
-
-  initHeroTypewriter();
-  document.addEventListener('astro:page-load', initHeroTypewriter);
-
-  // Synchronized "Load in Lab ↑" Cross-Trigger Engine
-  function initLoadInLab() {
-    document.querySelectorAll('.load-in-lab-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const mode = (btn as HTMLElement).dataset.simMode;
-        const modeKey = mode === '1' ? 'photometry' : mode === '2' ? 'nbody' : mode === '3' ? 'radon' : 'mc';
-        const container = document.getElementById('physics-instrument-container');
-        if (container) {
-          container.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          window.dispatchEvent(new CustomEvent('load-physics-mode', { detail: { mode: modeKey } }));
-        }
-      });
-    });
-  }
-  initLoadInLab();
-  document.addEventListener('astro:page-load', initLoadInLab);
-</script>
-
 <style>
-  /* ==========================================================================
-     HERO SECTION STYLES
-     ========================================================================== */
-  .hero-section {
-    position: relative;
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-8);
-  }
-
-  .hero-grid {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 168px;
+    gap: 2rem;
     align-items: start;
-    row-gap: var(--space-6);
   }
 
-  .hero-narrative {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  .subtitle {
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
   }
 
-  /* Hero Glass Container with Supreme Readability & Contrast */
-  .hero-glass-plate {
-    background: rgba(11, 18, 32, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding: 32px;
-    border-radius: 16px;
-    border: 1px solid var(--border-specular);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  .hero-links {
+    margin-bottom: 1.15rem;
   }
 
-  :global(html[data-theme="light"]) .hero-glass-plate {
-    background: #FAF8F3 !important;
-    border: 1px solid rgba(14, 26, 43, 0.12) !important;
-    box-shadow: 0 20px 45px -10px rgba(14, 26, 43, 0.08), 0 0 0 1px rgba(14, 26, 43, 0.04) !important;
+  .hero-photo {
+    width: 168px;
   }
 
-  :global(html[data-theme="light"]) .hero-headline {
-    color: #0E1A2B !important;
-  }
-
-  :global(html[data-theme="light"]) .typewriter-text {
-    color: #B45309 !important; /* Darkened amber on warm paper: WCAG AA 4.7:1 */
-  }
-
-  :global(html[data-theme="light"]) .hero-prose .lead {
-    color: #3B4658 !important; /* Muted ink body text: WCAG AAA 8.1:1 */
-  }
-
-  :global(html[data-theme="light"]) .mono-badge {
-    background: #FAF8F3 !important;
-    color: #3B4658 !important;
-    border-color: rgba(14, 26, 43, 0.16) !important;
-  }
-
-  :global(html[data-theme="light"]) .hero-meta-strip {
-    border-top-color: rgba(14, 26, 43, 0.12) !important;
-  }
-
-  :global(html[data-theme="light"]) .meta-index {
-    color: #526075 !important;
-  }
-
-  :global(html[data-theme="light"]) .mono-text {
-    color: #0E1A2B !important;
-  }
-
-  :global(html[data-theme="light"]) .editorial-link {
-    color: #1B2E6B !important;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .mono-badge {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wider);
-    color: var(--text-secondary);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-  }
-
-  .hero-headline {
-    font-size: var(--text-h1);
-    line-height: var(--leading-tight);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin: 0;
-  }
-
-  .hero-typewriter-wrap {
+  .portrait-img {
     display: block;
-    height: 2.3em;
-    min-height: 2.3em;
-    max-height: 2.3em;
-    line-height: 1.15;
-    overflow: hidden;
-  }
-
-  .typewriter-container {
-    display: block;
-    height: 2.3em;
-    min-height: 2.3em;
-    max-height: 2.3em;
-    line-height: 1.15;
-    overflow: hidden;
-    vertical-align: top;
-    white-space: normal;
-  }
-
-  .typewriter-text {
-    font-family: var(--font-serif);
-    font-style: italic;
-    color: var(--accent-amber);
-  }
-
-  .typewriter-cursor {
-    display: inline;
-    color: var(--accent-primary);
-    font-weight: 300;
-    animation: blinkCursor 1s step-start infinite;
-    margin-left: 0.12em;
-  }
-
-  @keyframes blinkCursor {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  .hero-prose {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .hero-prose p {
-    margin: 0;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
-  }
-
-  .hero-meta-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .mono-text {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-  }
-
-  .hero-instrument {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ==========================================================================
-     SECTION COMMON STYLES (Tight 36px Rhythm & Haikei Wave Dividers)
-     ========================================================================== */
-  .section-container {
-    padding-top: 36px !important;
-    padding-bottom: 36px !important;
-    scroll-margin-top: 80px;
-  }
-
-  .haikei-wave-divider {
-    width: 100%;
-    height: 32px;
-    opacity: 0.14;
-    color: var(--accent-primary);
-    overflow: hidden;
-    margin: 8px 0;
-  }
-
-  .haikei-wave-divider svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .section-header-block {
-    margin-bottom: var(--space-6);
-  }
-
-  .section-title {
-    font-size: var(--text-h2);
-    line-height: var(--leading-snug);
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-2);
-  }
-
-  .section-subtitle {
-    margin: 0;
-  }
-
-  /* ==========================================================================
-     SECTION 01: DOMAINS GRID (No Equation Scrollbars)
-     ========================================================================== */
-  .domains-grid {
-    row-gap: var(--space-5);
-  }
-
-  .domain-card {
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    border-left: 3px solid transparent;
-  }
-
-  .domain-card:hover {
-    border-left-color: var(--accent-primary);
-  }
-
-  .domain-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-3);
-  }
-
-  .domain-code {
-    font-size: var(--text-xs);
-    color: var(--accent-signal);
-    font-weight: 600;
-  }
-
-  .domain-period {
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    letter-spacing: 0.05em;
-  }
-
-  .domain-title {
-    font-size: 1.2rem;
-    line-height: 1.3;
-    margin-bottom: var(--space-3);
-  }
-
-  .domain-desc {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin-bottom: var(--space-4);
-  }
-
-  .domain-math-box {
-    background-color: var(--bg-recessed);
-    border: 1px solid var(--border-subtle);
-    border-left: 2px solid var(--accent-primary);
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    margin-bottom: var(--space-4);
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    color: var(--text-primary);
-    font-size: 0.88rem;
-  }
-
-  .domain-footer {
-    padding-top: var(--space-3);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .domain-tools {
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-  }
-
-  .domain-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    color: var(--accent-primary);
-    text-decoration: none;
-    margin-top: 4px;
-  }
-
-  .domain-link:hover {
-    color: var(--accent-primary-hover);
-    text-decoration: underline;
-  }
-
-  /* ==========================================================================
-     SECTION 02: 2x2 BENTO GRID MONOGRAPHS
-     ========================================================================== */
-  /* Bento grid styling defined in 12-column system below */
-
-  .bento-card {
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    border-top: 2px solid var(--border-subtle);
-    transition: border-top-color var(--transition-base), transform var(--transition-base);
-  }
-
-  .bento-card:hover {
-    border-top-color: var(--accent-primary);
-  }
-
-  .bento-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-3);
-  }
-
-  .bento-teaser-box {
-    width: 100%;
-    height: 72px;
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    margin-bottom: var(--space-3);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .bento-teaser-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .bento-tags {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-  }
-
-  .bento-num {
-    font-weight: 700;
-  }
-
-  .bento-period {
-    font-size: 0.75rem;
-  }
-
-  .bento-card-title {
-    font-size: 1.25rem;
-    line-height: 1.35;
-    margin: 0 0 var(--space-3) 0;
-  }
-
-  .title-link {
-    color: var(--text-primary);
-    transition: color var(--transition-fast);
-  }
-
-  .title-link:hover {
-    color: var(--accent-primary);
-  }
-
-  .bento-card-desc {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 0 0 var(--space-4) 0;
-  }
-
-  .bento-math-box {
-    background-color: var(--bg-recessed);
-    border: 1px solid var(--border-subtle);
-    border-left: 2px solid var(--accent-primary);
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    margin-bottom: var(--space-4);
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    color: var(--text-primary);
-    font-size: 0.85rem;
-  }
-
-  .bento-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: var(--space-3);
-    gap: var(--space-3);
-    flex-wrap: wrap;
-  }
-
-  .bento-tools {
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-  }
-
-  /* ==========================================================================
-     SECTION 03: ACADEMIC HIGHLIGHTS & QUICK PORTALS BENTO
-     ========================================================================== */
-  .bento-portals-layout {
-    row-gap: var(--space-5);
-  }
-
-  .merit-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .merit-box {
-    padding: var(--space-4) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border-left: 3px solid transparent;
-  }
-
-  .merit-box:hover {
-    border-left-color: var(--accent-gold);
-  }
-
-  .merit-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.75rem;
-  }
-
-  .merit-badge {
-    font-weight: 600;
-    letter-spacing: 0.05em;
-  }
-
-  .merit-title {
-    font-size: 1.05rem;
-    line-height: 1.35;
-    margin: 0;
-  }
-
-  .merit-desc {
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .portals-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .portal-card {
-    padding: var(--space-4) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    height: 100%;
-    border-left: 3px solid transparent;
-  }
-
-  .portal-card:hover {
-    border-left-color: var(--accent-primary);
-  }
-
-  .portal-icon-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.75rem;
-  }
-
-  .portal-index {
-    letter-spacing: 0.05em;
-  }
-
-  .portal-arrow {
-    font-size: 0.9rem;
-    color: var(--accent-primary);
-    transition: transform var(--transition-fast);
-  }
-
-  .portal-card:hover .portal-arrow {
-    transform: translate(2px, -2px);
-  }
-
-  .portal-title {
-    font-size: 1.125rem;
-    line-height: 1.3;
-    margin: 0;
-    color: var(--text-primary);
-  }
-
-  .portal-desc {
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .portal-action {
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    font-weight: 500;
-    margin-top: 4px;
-  }
-
-  /* Responsive Isolation */
-  @media (max-width: 960px) {
-    /* Responsive bento grid handled in 12-column system below */
-
-    .hero-meta-strip {
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-    }
-
-    .merit-stack, .portals-stack {
-      grid-column: span 12;
-    }
-  }
-
-  /* Haikei Generative Contour Mesh */
-  .haikei-contour-mesh {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.065;
-    color: var(--accent-primary);
-    mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 20%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 20%, transparent 80%);
-  }
-  .haikei-contour-mesh svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* § 01 Card Alignment & Flex Stacking */
-  .domain-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: var(--space-5);
-  }
-
-  .domain-desc {
-    flex-grow: 1; /* Pushes the equation box, pipeline chips, and link to match heights across columns */
-  }
-
-  /* Equation Box: Never show OS scrollbar */
-  .domain-math-box {
-    font-size: clamp(0.82rem, 1.05vw, 0.92rem);
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .domain-math-box::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Componentry.dev Pipeline Chips */
-  .pipeline-chips-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: var(--space-2);
-  }
-
-  .pipeline-label {
-    font-size: 0.68rem;
-    color: var(--accent-primary);
-  }
-
-  .pipeline-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .pipeline-chip {
-    font-size: 0.68rem;
-    padding: 0.18rem 0.48rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-recessed);
-    color: var(--text-muted);
-    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    display: inline-block;
-  }
-
-  .interactive-row:hover .pipeline-chip {
-    transition-delay: calc(var(--chip-index, 0) * 45ms);
-    border-color: var(--accent-primary);
-    color: var(--text-primary);
-    background: rgba(229, 169, 60, 0.08);
-  }
-
-  /* Quantitative Result Strips */
-  .quant-result-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: var(--space-4);
-  }
-
-  .quant-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 9px;
-    border-radius: 6px;
-    background: var(--bg-recessed);
-    border: 1px solid var(--border-subtle);
-    font-size: 0.73rem;
-    color: var(--text-primary);
-  }
-
-  .quant-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-  .quant-dot.dot-cyan { background: var(--accent-secondary); }
-  .quant-dot.dot-gold { background: var(--accent-primary); }
-  .quant-dot.dot-amber { background: #F59E0B; }
-
-  /* MotionSites.ai Spring Reveal */
-  .reveal-up {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--stagger-index, 1) * 80ms);
-  }
-  .reveal-up.is-revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Asymmetric 12-Column Bento Grid */
-  .monographs-bento-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .bento-card.col-bento-7 {
-    grid-column: span 7;
-  }
-  .bento-card.col-bento-5 {
-    grid-column: span 5;
-  }
-  .bento-card.col-bento-full,
-  .bento-card:nth-child(5) {
-    grid-column: span 12;
-  }
-  @media (max-width: 900px) {
-    .monographs-bento-grid {
-      grid-template-columns: 1fr;
-    }
-    .bento-card.col-bento-7,
-    .bento-card.col-bento-5,
-    .bento-card.col-bento-full,
-    .bento-card:nth-child(5) {
-      grid-column: span 1;
-    }
-  }
-
-  .bento-header-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .bento-sparkline-wrap {
-    width: 96px;
-    height: 42px;
-    border-radius: 6px;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    background: rgba(229, 169, 60, 0.05);
-    border: 1px solid var(--border-subtle);
-    transition: all var(--transition-fast);
-    position: relative;
-    flex-shrink: 0;
-  }
-  .bento-card:hover .bento-sparkline-wrap {
-    border-color: var(--accent-primary);
-    background: rgba(229, 169, 60, 0.1);
-    transform: scale(1.04);
-  }
-  .bento-custom-thumb {
-    width: 100%;
-    height: 100%;
+    width: 168px;
+    height: 184px;
     object-fit: cover;
-    display: block;
-  }
-  .bento-sparkline {
-    display: block;
-    overflow: visible;
-    width: 100%;
-    height: 100%;
+    object-position: 50% 18%;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
   }
 
-  .domain-actions-group,
-  .bento-cta-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+  .interests-list {
+    margin-bottom: 0;
   }
-  .load-in-lab-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    background: rgba(229, 169, 60, 0.08);
-    color: var(--accent-primary);
-    border: 1px solid rgba(229, 169, 60, 0.35);
-    border-radius: 3px;
-    cursor: pointer;
-    transition: all var(--transition-fast);
+
+  .section-more {
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
   }
-  .load-in-lab-btn:hover {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-    border-color: var(--accent-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(229, 169, 60, 0.3);
+
+  @media (max-width: 680px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .hero-photo {
+      order: -1;
+      width: 136px;
+    }
+
+    .portrait-img {
+      width: 136px;
+      height: 149px;
+    }
   }
 </style>
-
-<script>
-  function initHomeInteractions() {
-    // Aceternity UI cursor-tracking radial spotlight
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('mousemove', (e: Event) => {
-        const mouseEvt = e as MouseEvent;
-        const rect = (card as HTMLElement).getBoundingClientRect();
-        const x = mouseEvt.clientX - rect.left;
-        const y = mouseEvt.clientY - rect.top;
-        (card as HTMLElement).style.setProperty('--mouse-x', `${x}px`);
-        (card as HTMLElement).style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
-
-    // MotionSites.ai Spring Stagger Observer
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-      const staggerObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            staggerObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      document.querySelectorAll('.reveal-up, .reveal-line').forEach((el) => {
-        staggerObserver.observe(el);
-      });
-    } else {
-      document.querySelectorAll('.reveal-up, .reveal-line').forEach((el) => {
-        el.classList.add('is-revealed');
-      });
-    }
-  }
-
-  initHomeInteractions();
-  document.addEventListener('astro:page-load', initHomeInteractions);
-</script>

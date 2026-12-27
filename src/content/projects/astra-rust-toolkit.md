@@ -2,17 +2,16 @@
 title: "ASTRA: Astrodynamics Simulation Toolkit in Rust"
 codeName: "ASTRA-RS"
 subtitle: "Deterministic N-Body Orbital Mechanics & Perturbation Engine"
-period: "Autumn 2025 · Present"
+period: "May 2026 - Present"
 category: "Astrodynamics & Simulation"
 primaryLanguage: "Rust"
 techStack: ["Rust", "SIMD", "Symplectic Integrators", "SOFA", "Typestates"]
 leadMetrics: "Relative energy error ΔE/E₀ < 10⁻¹² over 10⁶ steps (Yoshida 6th-order)"
-featured: true
-hasSimulation: true
-simulationType: "orbit"
+featured: false
 repoUrl: "https://github.com/SoumitraPharikal/astra-rs"
 docsUrl: "https://github.com/SoumitraPharikal/astra-rs"
-order: 1
+order: 5
+summary: "Open-source research collaboration mentored by Aman Kumar (IUCAA), developing and testing numerical astrodynamics and orbital-mechanics simulation modules in Rust for astronomical propagation workflows."
 ---
 
 ## 01. Overview

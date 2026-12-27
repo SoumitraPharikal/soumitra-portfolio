@@ -2,10 +2,11 @@
 title: "Quantum Mechanics II (PHY304)"
 courseCode: "PHY304"
 subject: "Approximation Methods, Scattering Theory & Relativistic Quantum Mechanics"
-date: "Spring 2027 · Semester VI"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
+date: "Spring 2027, Semester VI"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pdfPath: "/notes/PHY304_Quantum_Mechanics_II_Compendium.pdf"
 pageCount: 76
+status: "available"
 topicsCovered:
   - "Stern-Gerlach, Pauli spinor algebra, and addition of angular momentum (Clebsch-Gordan coefficients)"
   - "Non-degenerate & degenerate perturbation theory (Stark effect, Zeeman effect, fine structure of hydrogen)"
@@ -17,7 +18,7 @@ order: 8
 
 ## Course Overview
 
-A comprehensive, publication-grade LaTeX compendium for `PHY304: Quantum Mechanics II`, covering angular momentum coupling, stationary and time-dependent approximation methods, scattering theory, and relativistic single-particle wave mechanics in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX · LuaLaTeX · tcolorbox · TikZ** across 76 pages of complete theory, worked examples, practice problems, and solved past examination papers (2024–2026).
+A comprehensive, publication-grade LaTeX compendium for `PHY304: Quantum Mechanics II`, covering angular momentum coupling, stationary and time-dependent approximation methods, scattering theory, and relativistic single-particle wave mechanics in the Department of Physical Sciences at IISER Berhampur. Typeset in **XeLaTeX, LuaLaTeX, tcolorbox, TikZ** across 76 pages of complete theory, worked examples, practice problems, and solved past examination papers (2024-2026).
 
 ---
 
@@ -33,7 +34,7 @@ Finite spinor rotations by angle $\theta$ around unit vector $\hat{\mathbf{n}}$ 
 
 $$U(\hat{\mathbf{n}}, \theta) = \exp\left(-\frac{i}{\hbar} \theta\, \hat{\mathbf{n}}\cdot\mathbf{S}\right) = \cos\frac{\theta}{2} I_2 - i(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})\sin\frac{\theta}{2}$$
 
-Coupled total angular momentum states $|j, m\rangle$ decompose into product uncoupled bases via Clebsch–Gordan coefficients $C_{j_1 m_1 j_2 m_2}^{j m}$:
+Coupled total angular momentum states $|j, m\rangle$ decompose into product uncoupled bases via Clebsch-Gordan coefficients $C_{j_1 m_1 j_2 m_2}^{j m}$:
 
 $$|j, m\rangle = \sum_{m_1 = -j_1}^{j_1} \sum_{m_2 = -j_2}^{j_2} \langle j_1 m_1 j_2 m_2 | j m \rangle |j_1, m_1\rangle |j_2, m_2\rangle, \qquad \frac{1}{2} \otimes \frac{1}{2} = 1 \oplus 0$$
 
@@ -61,7 +62,7 @@ In semiclassical regions where $\left|\frac{d\lambda}{dx}\right| \ll 1$, the asy
 
 $$\psi(x) \approx \frac{C}{\sqrt{p(x)}} \exp\left( \pm \frac{i}{\hbar}\int^x p(x')\, dx' \right), \qquad p(x) = \sqrt{2m(E - V(x))}$$
 
-Matching across classical turning points via linear Airy function patching yields the connection formulas and the Bohr–Sommerfeld quantization rule:
+Matching across classical turning points via linear Airy function patching yields the connection formulas and the Bohr-Sommerfeld quantization rule:
 
 $$\oint p(x)\, dx = \left( n + \frac{1}{2} \right) 2\pi\hbar, \qquad T \approx \exp\left( -\frac{2}{\hbar}\int_{x_1}^{x_2} \sqrt{2m(V(x) - E)}\, dx \right)$$
 
@@ -81,7 +82,7 @@ $$A_{2p \to 1s} = \frac{4\alpha \omega_0^3}{3c^2} |\langle 1s | \mathbf{r} | 2p 
 
 ### 5. Quantum Scattering Theory & Partial Wave Analysis
 
-The asymptotic scattering wavefunction solves the Lippmann–Schwinger integral equation:
+The asymptotic scattering wavefunction solves the Lippmann-Schwinger integral equation:
 
 $$|\psi^{(+)}\rangle = |\phi\rangle + \frac{1}{E - \hat{H}_0 + i\epsilon} \hat{V} |\psi^{(+)}\rangle \implies \psi(\mathbf{r}) \xrightarrow{r \to \infty} e^{ikz} + f(\theta, \phi)\frac{e^{ikr}}{r}$$
 
@@ -101,7 +102,7 @@ Factoring the relativistic dispersion $p^\mu p_\mu = m^2 c^2$ leads to the first
 
 $$(i\hbar \gamma^\mu \partial_\mu - mc)\psi = 0, \qquad \{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu} I_4, \quad \eta^{\mu\nu} = \operatorname{diag}(+1, -1, -1, -1)$$
 
-Using the standard Dirac–Pauli representation:
+Using the standard Dirac-Pauli representation:
 
 $$\gamma^0 = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix}, \qquad \gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix}, \qquad j^\mu = c \bar{\psi}\gamma^\mu\psi = (c\rho, \mathbf{j}), \quad \partial_\mu j^\mu = 0$$
 
@@ -112,9 +113,9 @@ Non-relativistic reduction in the presence of minimal electromagnetic coupling $
 ## Syllabus & Comprehensive Modular Breakdown
 
 1. **Part I: Theory of Spin & Addition of Angular Momentum**
-   - The Stern–Gerlach experiment and quantum state projection.
+   - The Stern-Gerlach experiment and quantum state projection.
    - Formulation of spin-1/2, Pauli matrices algebra, spinor rotations, and Larmor spin precession.
-   - Total angular momentum addition: ladder operators, triangle inequality $|j_1 - j_2| \le j \le j_1 + j_2$, Clebsch–Gordan decomposition for $\frac{1}{2}\otimes\frac{1}{2}$ and $1\otimes\frac{1}{2}$.
+   - Total angular momentum addition: ladder operators, triangle inequality $|j_1 - j_2| \le j \le j_1 + j_2$, Clebsch-Gordan decomposition for $\frac{1}{2}\otimes\frac{1}{2}$ and $1\otimes\frac{1}{2}$.
 
 2. **Part II: Time-Independent Perturbation Theory**
    - Non-degenerate perturbation expansions: first and second-order energy shifts, state corrections, and parity selection rules.
@@ -130,10 +131,10 @@ Non-relativistic reduction in the presence of minimal electromagnetic coupling $
 4. **Part IV: The WKB Semiclassical Method & Tunnelling**
    - WKB ansatz, domain of validity, and physical turning points.
    - Linear potential matching via Airy functions and connection formulas.
-   - Bohr–Sommerfeld quantization rule and transmission coefficient for barrier penetration.
+   - Bohr-Sommerfeld quantization rule and transmission coefficient for barrier penetration.
 
 5. **Part V: The Variational Method**
-   - Rayleigh–Ritz variational principle and upper bounds on ground-state energy.
+   - Rayleigh-Ritz variational principle and upper bounds on ground-state energy.
    - Optimization of non-linear parameters for anharmonic oscillators and potential wells.
    - Two-electron helium atom: Coulomb repulsion, effective nuclear charge screening $Z_{\text{eff}} = 27/16$, and ground-state binding energy.
 
@@ -144,17 +145,17 @@ Non-relativistic reduction in the presence of minimal electromagnetic coupling $
    - Atom-field interactions: Einstein $A$ and $B$ coefficients, electric dipole (E1) selection rules $\Delta l = \pm 1, \Delta m = 0, \pm 1$, and spontaneous emission lifetimes.
 
 7. **Part VII: Potential Scattering Theory**
-   - Differential and total cross-sections, scattering amplitude, and Lippmann–Schwinger integral equation.
+   - Differential and total cross-sections, scattering amplitude, and Lippmann-Schwinger integral equation.
    - First Born approximation, Yukawa potential, Coulomb Rutherford limit, and validity conditions.
    - Partial wave expansion: phase shifts $\delta_l$, optical theorem, hard sphere scattering, and low-energy scattering lengths.
 
 8. **Part VIII: Symmetries & Conservation Laws in Quantum Systems**
    - Continuous spacetime symmetries, unitary transformation generators, and Noether conservation.
    - Discrete symmetries: parity operator $\hat{\Pi}$ and time-reversal operator $\hat{\Theta}$ (anti-unitary nature, $\Theta^2 = -1$ for half-integer spins, Kramers degeneracy).
-   - Rotational invariance, irreducible tensor operators, and the Wigner–Eckart theorem.
+   - Rotational invariance, irreducible tensor operators, and the Wigner-Eckart theorem.
 
 9. **Part IX: Relativistic Quantum Mechanics**
-   - Klein–Gordon equation for spin-0 bosons, conserved current, and negative probability density resolution.
+   - Klein-Gordon equation for spin-0 bosons, conserved current, and negative probability density resolution.
    - Dirac equation for spin-1/2 fermions: gamma-matrix Clifford algebra and Lorentz covariance.
    - Positive/negative energy plane-wave spinor solutions, hole theory, and antiparticles (positrons).
    - Non-relativistic Pauli limit, magnetic dipole interaction, and gyromagnetic ratio $g = 2$.
@@ -165,7 +166,7 @@ Non-relativistic reduction in the presence of minimal electromagnetic coupling $
     - Rabi oscillations in driven two-level systems under resonant oscillatory fields.
     - Scattering of identical particles (spin-statistics symmetrization) and Levinson's theorem.
 
-11. **Part XI–XV: Conceptual Review, Solved Past Papers (2024–2026) & Study Aids**
+11. **Part XI-XV: Conceptual Review, Solved Past Papers (2024-2026) & Study Aids**
     - Viva-style conceptual review covering key theoretical traps and intuition notes.
     - Step-by-step solutions for mid-semester and end-semester past examination questions (2024, 2025, 2026).
-    - Angular momentum Clebsch–Gordan reference tables, spherical harmonics integrals, and Dirac algebra formula sheet.
+    - Angular momentum Clebsch-Gordan reference tables, spherical harmonics integrals, and Dirac algebra formula sheet.

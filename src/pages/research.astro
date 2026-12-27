@@ -1,760 +1,163 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import { getCollection } from 'astro:content';
 
-// Pre-render KaTeX Equations in frontmatter
-const eqCCD = katex.renderToString(
-  'I_{\\mathrm{cal}}(x, y) = \\frac{I_{\\mathrm{raw}}(x, y) - B_{\\mathrm{master}}(x, y) - \\left(\\frac{t_{\\mathrm{exp}}}{t_{\\mathrm{dark}}}\\right) D_{\\mathrm{master}}(x, y)}{F_{\\mathrm{norm}}(x, y)}',
-  { displayMode: true, throwOnError: false }
+const researchEntries = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order
 );
-
-const eqPhotometry = katex.renderToString(
-  'm_1 - m_2 = -2.5 \\log_{10}\\left(\\frac{F_1}{F_2}\\right), \\quad P_{LS}(\\omega) = \\frac{1}{2\\sigma^2}\\left[ \\frac{\\left(\\sum_i \\Delta m_i \\cos\\omega(t_i-\\tau)\\right)^2}{\\sum_i \\cos^2\\omega(t_i-\\tau)} + \\frac{\\left(\\sum_i \\Delta m_i \\sin\\omega(t_i-\\tau)\\right)^2}{\\sum_i \\sin^2\\omega(t_i-\\tau)} \\right]',
-  { displayMode: true, throwOnError: false }
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
 );
-
-const eqTransit = katex.renderToString(
-  '\\frac{\\Delta F}{F_*} \\approx \\left(\\frac{R_p}{R_*}\\right)^2, \\quad \\frac{I(\\mu)}{I(1)} = 1 - u_1(1 - \\mu) - u_2(1 - \\mu)^2, \\quad a = \\left[ \\frac{G(M_* + M_p)P^2}{4\\pi^2} \\right]^{1/3}',
-  { displayMode: true, throwOnError: false }
-);
-
-const eqZernike = katex.renderToString(
-  "W(\\rho, \\theta) = \\sum_{n=0}^N \\sum_{m=-n}^n c_n^m Z_n^m(\\rho, \\theta), \\quad S \\approx \\exp(-\\sigma_\\phi^2), \\quad \\iint_{\\text{pupil}} Z_n^m Z_{n'}^{m'} \\rho\\,d\\rho\\,d\\theta = \\pi \\delta_{nn'}\\delta_{mm'}",
-  { displayMode: true, throwOnError: false }
-);
-
-const eqRelativity = katex.renderToString(
-  'ds^2 = c^2 dt^2 - dx^2 - dy^2 - dz^2 = \\eta_{\\mu\\nu}dx^\\mu dx^\\nu, \\quad P^\\mu = m_0 U^\\mu = \\gamma m_0 (c, \\mathbf{u}), \\quad P^\\mu P_\\mu = m_0^2 c^2',
-  { displayMode: true, throwOnError: false }
-);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
+const additionalProjects = allProjects.filter((p) => !p.data.featured);
 ---
 
 <BaseLayout
-  title="Research Experience & Academic Investigations | Soumitra Pharikal"
-  description="Supervised observational astrophysics internships, exoplanetary transit data analysis, wavefront sensing, and theoretical relativistic mechanics."
+  title="Research and Projects | Soumitra Pharikal"
+  description="Research experience, computational astrophysics projects, conferences, schools, and outreach of Soumitra Pharikal at IISER Berhampur."
 >
-  <div class="monograph-container">
-    <!-- Page Header Block -->
-    <header class="page-header reveal-up" style="--stagger-index: 1;">
-      <div class="page-meta-strip">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="meta-index">§ 01 // RESEARCH EXPERIENCE</span>
-      </div>
-      <h1 class="page-title">Supervised Research &amp; Academic Investigations</h1>
-      <p class="page-subtitle reading-measure text-secondary">
-        Empirical reductions of time-series telescope frames, spaceborne exoplanet transit extractions, optical wavefront decomposition, and relativistic mechanics and numerical modeling.
-      </p>
-    </header>
+  <h1>Research and Projects</h1>
+  <p class="muted">
+    Supervised research internships, open-source scientific software, computational physics projects, and academic outreach.
+  </p>
 
-        <!-- ====================================================================
-         PART I: SUPERVISED RESEARCH INTERNSHIPS
-         ==================================================================== -->
-    <section class="research-partition" aria-label="Part I: Supervised Research Internships">
-      <div class="partition-header reveal-up" style="--stagger-index: 2;">
-        <span class="mono-badge">PART I</span>
-        <h2 class="partition-title">Supervised Research Internships</h2>
-        <p class="partition-desc text-secondary">
-          Empirical research internships conducted under formal faculty advisement, working with time-series observation data and physical optics systems.
-        </p>
-      </div>
-
-      <div class="research-stack">
-        <!-- Entry 01: ICSP Kolkata -->
-        <article class="research-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" id="ic1369" style="--stagger-index: 3;">
-          <div class="card-masthead">
-            <div class="card-tags">
-              <span class="mono research-code text-signal">RESEARCH ROLE 01</span>
-              <span class="mono research-role">OBSERVATIONAL ASTRONOMY RESEARCH INTERN</span>
-            </div>
-            <span class="mono research-period text-secondary">JUN 2026 – AUG 2026</span>
-          </div>
-
-          <div class="card-body">
-            <h3 class="research-title">Photometric Reduction &amp; Variable Star Period Analysis of Open Cluster IC 1369</h3>
-            <div class="mentor-badge mono">
-              <span>ADVISOR: <strong>Dr. Devendra Bisht</strong></span>
-              <span>·</span>
-              <span>INSTITUTION: <strong>Indian Centre for Space Physics (ICSP), Kolkata</strong></span>
-            </div>
-
-            <p class="research-abstract text-secondary">
-              Conducted precision photometric reductions on <strong>814 time-series CCD frames</strong> of the intermediate-age Galactic open cluster <strong>IC 1369</strong>. Extracted stellar point-spread-functions (PSF) via DAOPHOT II, generated differential light curves, executed Lomb-Scargle periodograms to characterize <strong>four candidate variable stars</strong>, and constructed cluster Color-Magnitude Diagrams (CMD) with PARSEC theoretical isochrone overlays.
+  <section class="section" id="experience" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Research Experience</h2>
+    <ul class="record-list">
+      {researchEntries.map((entry) => (
+        <li class="record-item">
+          <div class="date-col">{entry.data.period}</div>
+          <div class="record-body">
+            <h3>{entry.data.title}</h3>
+            <p class="record-meta">
+              {entry.data.institution}{entry.data.location ? `, ${entry.data.location}` : ''} | {entry.data.role}
+              {entry.data.supervisor ? ` | ${entry.data.supervisorLabel}: ${entry.data.supervisor}` : ''}
             </p>
-            <!-- Quantitative Summary Strip -->
-            <div class="quant-summary-strip hairline-box mono">
-              <div class="quant-stat-item">
-                <span class="stat-num text-signal">814</span>
-                <span class="stat-label">FITS Frames Reduced</span>
-              </div>
-              <div class="quant-stat-item">
-                <span class="stat-num text-primary">25</span>
-                <span class="stat-label">PSF Reference Stars</span>
-              </div>
-              <div class="quant-stat-item">
-                <span class="stat-num text-gold">4</span>
-                <span class="stat-label">Candidate Variables (FAP &lt; 10⁻⁶)</span>
-              </div>
-              <div class="quant-stat-item">
-                <span class="stat-num text-cyan">1.4820 d</span>
-                <span class="stat-label">Primary Period P₁</span>
-              </div>
-              <div class="quant-stat-item">
-                <span class="stat-num text-amber">≤ 0.014 mag</span>
-                <span class="stat-label">Photometric RMS σ_phot</span>
-              </div>
-              <div class="quant-stat-item">
-                <span class="stat-num text-primary">Z = 0.0152</span>
-                <span class="stat-label">PARSEC v1.2S Solar CMD Fit</span>
-              </div>
-            </div>
-
-            <!-- 3-Part Architecture Layout -->
-            <div class="research-triad-grid">
-              <div class="triad-cell">
-                <span class="triad-label mono">01 // SCIENTIFIC PROBLEM</span>
-                <p class="triad-text text-secondary">
-                  Resolving short-period stellar pulsation and binary eclipses in the crowded field of intermediate-age cluster IC 1369, decoupling atmospheric extinction from intrinsic stellar flux variations.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">02 // REDUCTION PIPELINE</span>
-                <p class="triad-text text-secondary">
-                  Master bias/dark correction, twilight flat normalization, empirical Moffat/Gaussian PSF convolution kernels (DAOPHOT II/ALLSTAR), and Generalized Lomb-Scargle periodograms.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">03 // QUANTITATIVE OUTCOMES</span>
-                <div class="outcome-chips">
-                  <span class="outcome-chip">814 FITS Frames</span>
-                  <span class="outcome-chip">4 Candidate Variables</span>
-                  <span class="outcome-chip">σ_phot ≤ 0.014 mag</span>
-                  <span class="outcome-chip">FAP &lt; 10⁻⁶</span>
-                  <span class="outcome-chip">Z_⊙ = 0.0152 PARSEC</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Formalism Box: CCD Calibration & Photometry -->
-            <div class="math-callout-plate">
-              <span class="meta-index">ANALYTICAL FORMALISM: MASTER CCD CALIBRATION</span>
-              <div class="eq-wrap" set:html={eqCCD} />
-              <div class="formula-caption mono text-muted">
-                Note: Master dark D_master(x, y) is bias-subtracted prior to exposure scaling (t_exp / t_dark); F_norm is normalized flat field.
-              </div>
-            </div>
-
-            <div class="math-callout-plate">
-              <span class="meta-index">ANALYTICAL FORMALISM: DIFFERENTIAL MAGNITUDE &amp; LOMB-SCARGLE POWER</span>
-              <div class="eq-wrap" set:html={eqPhotometry} />
-            </div>
-
-            <!-- Expandable Methodology Drawer -->
-            <details class="methodology-drawer">
-              <summary class="drawer-trigger mono">
-                <span>VIEW COMPLETE INSTRUMENTATION &amp; REDUCTION PIPELINE</span>
-                <span class="drawer-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="drawer-content text-secondary">
-                <ol class="methodology-list">
-                  <li>
-                    <strong>Raw Calibration &amp; Pre-processing:</strong> Calibration of 814 FITS frames via master bias subtraction, scaled dark subtraction, and normalized twilight flat division: <em>I</em><sub>cal</sub> = (<em>I</em><sub>raw</sub> − Bias − Dark<sub>scaled</sub>) / Flat<sub>norm</sub>, where the master dark is bias-subtracted and exposure-scaled.
-                  </li>
-                  <li>
-                    <strong>PSF Modeling in Crowded Fields:</strong> Selection of 25 isolated reference stars across the IC 1369 cluster frame to build empirical Moffat/Gaussian PSF convolution kernels using DAOPHOT II/ALLSTAR.
-                  </li>
-                  <li>
-                    <strong>Differential Photometry:</strong> Selection of non-variable comparison and check stars to eliminate atmospheric extinction variations and transparency fluctuations.
-                  </li>
-                  <li>
-                    <strong>Fourier &amp; Periodogram Analysis:</strong> Lomb-Scargle spectral decomposition scanning frequency ranges <span class="mono">f ∈ [0.05, 30] c/d</span> (cycles/day), calculating False Alarm Probabilities (FAP) below <span class="mono">10⁻⁶</span> and phase-folding the best-fit periods.
-                  </li>
-                  <li>
-                    <strong>Isochrone Fitting &amp; Distance Modulus:</strong> Fitting PARSEC solar metallicity (<em>Z</em><sub>⊙</sub> = 0.0152 for PARSEC v1.2S) isochrone grids to the <em>V</em> vs. (<em>B</em> − <em>V</em>) color-magnitude distribution to estimate cluster age, reddening <em>E</em>(<em>B</em> − <em>V</em>), and heliocentric distance.
-                  </li>
-                </ol>
-              </div>
-            </details>
-
-            <div class="card-footer hairline-top mono">
-              <div class="tools-cluster">
-                <span class="tool-tag">PYTHON</span>
-                <span class="tool-tag">ASTROPY</span>
-                <span class="tool-tag">PHOTUTILS</span>
-                <span class="tool-tag">DAOPHOT II</span>
-                <span class="tool-tag">IRAF</span>
-                <span class="tool-tag">PARSEC ISOCHRONES</span>
-              </div>
-            </div>
+            <p>{entry.data.summary}</p>
+            {entry.data.repoUrl && (
+              <p class="record-links">
+                <a href={entry.data.repoUrl} rel="noopener noreferrer">[Code]</a>
+              </p>
+            )}
           </div>
-        </article>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-        <!-- Entry 03: IISER Berhampur Wavefront Optics -->
-        <article class="research-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" id="zernike" style="--stagger-index: 5;">
-          <div class="card-masthead">
-            <div class="card-tags">
-              <span class="mono research-code text-signal">RESEARCH ROLE 02</span>
-              <span class="mono research-role">SUMMER RESEARCH INTERN</span>
-            </div>
-            <span class="mono research-period text-secondary">MAY 2025 – JUL 2025</span>
-          </div>
-
-          <div class="card-body">
-            <h3 class="research-title">Optical Wavefront Sensing &amp; Modal Zernike Polynomial Aberration Decomposition</h3>
-            <div class="mentor-badge mono">
-              <span>ADVISOR: <strong>Dr. Vyas Akondi</strong></span>
-              <span>·</span>
-              <span>INSTITUTION: <strong>Department of Physical Sciences, IISER Berhampur</strong></span>
-            </div>
-
-            <p class="research-abstract text-secondary">
-              Investigated modal wavefront reconstruction in optical instrumentation and ophthalmic imaging. Developed MATLAB numerical routines to decompose arbitrary optical phase distortions into orthogonal Zernike circular polynomials <em>Z<sub>n</sub><sup>m</sup></em>(<em>ρ</em>, <em>θ</em>), analyzed modal cross-coupling when scaling pupil apertures, and simulated phase-variance correction under adaptive optics deformable mirror architectures.
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Computational Projects</h2>
+    <ul class="record-list">
+      {featuredProjects.map((project) => (
+        <li class="record-item">
+          <div class="date-col">{project.data.period}</div>
+          <div class="record-body">
+            <h3>
+              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            </h3>
+            <p class="record-meta">
+              <span class="mono">{project.data.codeName}</span> | {project.data.primaryLanguage} | {project.data.techStack.slice(0, 4).join(', ')}
             </p>
-
-            <!-- 3-Part Architecture Layout -->
-            <div class="research-triad-grid">
-              <div class="triad-cell">
-                <span class="triad-label mono">01 // SCIENTIFIC PROBLEM</span>
-                <p class="triad-text text-secondary">
-                  Quantifying optical path phase error degradation when an entrance pupil stop undergoes continuous geometric rescaling (pupil constriction / dilation).
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">02 // COMPUTATIONAL FORMULATION</span>
-                <p class="triad-text text-secondary">
-                  Gram-Schmidt modal orthogonalization across unit disk, derivation of analytical conversion matrix T(s), and Strehl ratio estimation via Marechal approximation.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">03 // QUANTITATIVE OUTCOMES</span>
-                <div class="outcome-chips">
-                  <span class="outcome-chip">36 Zernike Modes</span>
-                  <span class="outcome-chip">Pupil Scaling s ≤ 1.0</span>
-                  <span class="outcome-chip">Conversion Matrix T(s)</span>
-                  <span class="outcome-chip">Strehl S ≈ exp(-σ²)</span>
-                  <span class="outcome-chip">MATLAB Linear Engine</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="math-callout-plate">
-              <span class="meta-index">ANALYTICAL FORMALISM: ORTHOGONAL ZERNIKE MODAL DECOMPOSITION &amp; STREHL RATIO</span>
-              <div class="eq-wrap" set:html={eqZernike} />
-            </div>
-
-            <div class="card-footer hairline-top mono">
-              <div class="tools-cluster">
-                <span class="tool-tag">MATLAB</span>
-                <span class="tool-tag">WAVE OPTICS</span>
-                <span class="tool-tag">ADAPTIVE OPTICS</span>
-                <span class="tool-tag">ZERNIKE POLYNOMIALS</span>
-                <span class="tool-tag">FOURIER OPTICS</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <hr class="hairline-divider reveal-line" style="--stagger-index: 2;" />
-
-    <!-- ====================================================================
-         PART II: INTERNATIONAL RESEARCH TRAINING & MENTORED STUDIES
-         ==================================================================== -->
-    <section class="research-partition" aria-label="Part II: International Research Training & Mentored Studies">
-      <div class="partition-header reveal-up" style="--stagger-index: 2;">
-        <span class="mono-badge">PART II</span>
-        <h2 class="partition-title">International Research Training &amp; Mentored Studies</h2>
-        <p class="partition-desc text-secondary">
-          International astronomical training programs and structured theoretical investigations in modern physics and relativistic kinematics.
-        </p>
-      </div>
-
-      <div class="research-stack">
-        <!-- Entry 02: UH Manoa / Intro2Astro -->
-        <article class="research-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" id="uh-manoa" style="--stagger-index: 4;">
-          <div class="card-masthead">
-            <div class="card-tags">
-              <span class="mono research-code text-signal">INTERNATIONAL TRAINING 01</span>
-              <span class="mono research-role">ASTRONOMY RESEARCH TRAINEE</span>
-            </div>
-            <span class="mono research-period text-secondary">JUL 2025 – AUG 2025</span>
-          </div>
-
-          <div class="card-body">
-            <h3 class="research-title">Exoplanet Transit Photometry &amp; High-Precision Observational Data Pipelines</h3>
-            <div class="mentor-badge mono">
-              <span>PROGRAM LEAD: <strong>Dr. Fei Dai</strong></span>
-              <span>·</span>
-              <span>INSTITUTION: <strong>Institute for Astronomy, University of Hawaiʻi at Mānoa</strong></span>
-            </div>
-
-            <p class="research-abstract text-secondary">
-              Selected for <strong>Intro2Astro</strong>, an intensive 8-week international observational astronomy and astrophysics research training program. Reduced and modeled high-cadence time-series datasets from <strong>TESS</strong> (Transiting Exoplanet Survey Satellite), <strong>Gaia DR3</strong>, and the <strong>MAST</strong> archive. Modeled transit chord dips using Mandel &amp; Agol analytical formulations, computed orbital parameters, and remotely participated in the <strong>2025 Caltech Sagan Summer Workshop</strong>.
+            <p>{project.data.summary || project.data.subtitle}</p>
+            <p class="record-links">
+              <a href={`/projects/${project.id}/`}>[Details]</a>
+              {project.data.demoUrl && (
+                <a href={project.data.demoUrl} rel="noopener noreferrer">[Live Demo]</a>
+              )}
+              {project.data.repoUrl && (
+                <a href={project.data.repoUrl} rel="noopener noreferrer">[GitHub]</a>
+              )}
             </p>
-
-            <!-- 3-Part Architecture Layout -->
-            <div class="research-triad-grid">
-              <div class="triad-cell">
-                <span class="triad-label mono">01 // SCIENTIFIC PROBLEM</span>
-                <p class="triad-text text-secondary">
-                  Detecting sub-percent photometric transit dips across high-cadence spaceborne surveys, resolving stellar variability noise from planetary occultation signatures.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">02 // COMPUTATIONAL PIPELINE</span>
-                <p class="triad-text text-secondary">
-                  Cotrending Basis Vector (CBV) detrending with Lightkurve, Box Least Squares (BLS) period grid scans, and analytic quadratic limb-darkening profile fits.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">03 // QUANTITATIVE OUTCOMES</span>
-                <div class="outcome-chips">
-                  <span class="outcome-chip">TESS 2-min Cadence</span>
-                  <span class="outcome-chip">Gaia DR3 Astrometry</span>
-                  <span class="outcome-chip">BLS q ∈ [0.01, 0.1]</span>
-                  <span class="outcome-chip">Quadratic Limb Darkening</span>
-                  <span class="outcome-chip">Sagan Workshop 2025</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="math-callout-plate">
-              <span class="meta-index">ANALYTICAL FORMALISM: TRANSIT DEPTH, QUADRATIC LIMB-DARKENING &amp; KEPLER'S LAW</span>
-              <div class="eq-wrap" set:html={eqTransit} />
-            </div>
-
-            <details class="methodology-drawer">
-              <summary class="drawer-trigger mono">
-                <span>VIEW EXOPLANET DETECTION &amp; SATELLITE PIPELINE</span>
-                <span class="drawer-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="drawer-content text-secondary">
-                <ol class="methodology-list">
-                  <li>
-                    <strong>MAST Light-Curve Ingestion:</strong> Automated download and detrending of 2-minute cadence TESS Simple Aperture Photometry (SAP) and Pre-search Data Conditioning (PDCSAP) fluxes.
-                  </li>
-                  <li>
-                    <strong>Transit Signal Detection:</strong> Applying Box Least Squares (BLS) period searching across duration ranges <em>q</em> ∈ [0.01, 0.1] to isolate periodic planetary transits from stellar flare and spot artifacts.
-                  </li>
-                  <li>
-                    <strong>Limb-Darkening &amp; Geometric Modeling:</strong> Quadratic limb-darkening law coefficient extraction: <em>I</em>(<em>μ</em>)/<em>I</em>(1) = 1 − <em>u</em><sub>1</sub>(1 − <em>μ</em>) − <em>u</em><sub>2</sub>(1 − <em>μ</em>)<sup>2</sup> for host star effective temperatures <span class="mono">T_eff</span>, fitting orbital inclination <em>i</em>, and impact parameter <em>b</em>.
-                  </li>
-                  <li>
-                    <strong>Sagan Summer Workshop:</strong> Engaging with cutting-edge exoplanet demographic synthesis, radial velocity jitter models, and transmission spectroscopy architectures hosted by the NASA Exoplanet Science Institute at Caltech.
-                  </li>
-                </ol>
-              </div>
-            </details>
-
-            <div class="card-footer hairline-top mono">
-              <div class="tools-cluster">
-                <span class="tool-tag">PYTHON</span>
-                <span class="tool-tag">LIGHTKURVE</span>
-                <span class="tool-tag">ASTROPY</span>
-                <span class="tool-tag">TESS ARCHIVE</span>
-                <span class="tool-tag">GAIA DR3</span>
-                <span class="tool-tag">UNIX CLI</span>
-              </div>
-            </div>
           </div>
-        </article>
+        </li>
+      ))}
+    </ul>
 
-        <!-- Entry 04: Special Relativity -->
-        <article class="research-card hairline-box spotlight-card interactive-row corner-crosshair reveal-up" id="special-relativity" style="--stagger-index: 3;">
-          <div class="card-masthead">
-            <div class="card-tags">
-              <span class="mono research-code text-signal">MENTORED STUDY 02</span>
-              <span class="mono research-role">THEORETICAL READING PROJECT</span>
-            </div>
-            <span class="mono research-period text-secondary">MAY 2025 – JUL 2025</span>
-          </div>
-
-          <div class="card-body">
-            <h3 class="research-title">Special Theory of Relativity, Four-Vectors &amp; Relativistic Mechanics</h3>
-            <div class="mentor-badge mono">
-              <span>FACULTY MENTOR: <strong>Dr. Sandeep Chatterjee</strong></span>
-              <span>·</span>
-              <span>INSTITUTION: <strong>Department of Physical Sciences, IISER Berhampur</strong></span>
-            </div>
-
-            <p class="research-abstract text-secondary">
-              A structured analytical reading project investigating the geometric foundations of flat Minkowski spacetime (four-dimensional pseudo-Euclidean manifold with metric signature (+, -, -, -)). Derived Lorentz coordinate boosts from Einstein's postulates, analyzed the breakdown of absolute simultaneity, formulated four-velocity <em>U</em><sup>μ</sup> and four-momentum <em>P</em><sup>μ</sup> conservation laws, and explored introductory tensorial notation for relativistic electrodynamics.
+    <h3 class="subhead">Additional Technical Writeups</h3>
+    <ul class="record-list">
+      {additionalProjects.map((project) => (
+        <li class="record-item">
+          <div class="date-col">{project.data.period}</div>
+          <div class="record-body">
+            <h4>
+              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            </h4>
+            <p>{project.data.summary || project.data.subtitle}</p>
+            <p class="record-links">
+              <a href={`/projects/${project.id}/`}>[Details]</a>
+              {project.data.repoUrl && (
+                <a href={project.data.repoUrl} rel="noopener noreferrer">[GitHub]</a>
+              )}
             </p>
-
-            <!-- 3-Part Architecture Layout -->
-            <div class="research-triad-grid">
-              <div class="triad-cell">
-                <span class="triad-label mono">01 // THEORETICAL INQUIRY</span>
-                <p class="triad-text text-secondary">
-                  Constructing coordinate-invariant physics on flat pseudo-Riemannian manifolds, tracing the transition from Galilean kinematics to Lorentz group SO(1,3) symmetry.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">02 // MATHEMATICAL FRAMEWORK</span>
-                <p class="triad-text text-secondary">
-                  Minkowski metric tensor η<sub>μν</sub> = diag(+1, −1, −1, −1), four-velocity parameterization along proper time dτ, and electromagnetic field tensor F<sup>μν</sup> = ∂<sup>μ</sup>A<sup>ν</sup> − ∂<sup>ν</sup>A<sup>μ</sup>.
-                </p>
-              </div>
-              <div class="triad-cell">
-                <span class="triad-label mono">03 // DERIVATION MILESTONES</span>
-                <div class="outcome-chips">
-                  <span class="outcome-chip">Minkowski Invariant ds²</span>
-                  <span class="outcome-chip">Mass-Shell P<sup>μ</sup>P<sub>μ</sub> = m₀²c²</span>
-                  <span class="outcome-chip">Lorentz Boost Group</span>
-                  <span class="outcome-chip">Covariant Four-Forces</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="math-callout-plate">
-              <span class="meta-index">ANALYTICAL FORMALISM: MINKOWSKI INVARIANT INTERVAL &amp; FOUR-MOMENTUM MASS SHELL</span>
-              <div class="eq-wrap" set:html={eqRelativity} />
-            </div>
-
-            <div class="card-footer hairline-top mono">
-              <div class="tools-cluster">
-                <span class="tool-tag">SPECIAL RELATIVITY</span>
-                <span class="tool-tag">MINKOWSKI SPACETIME</span>
-                <span class="tool-tag">FOUR-VECTORS</span>
-                <span class="tool-tag">TENSOR FORMALISM</span>
-                <span class="tool-tag">ANALYTICAL DERIVATION</span>
-              </div>
-            </div>
           </div>
-        </article>
-      </div>
-    </section>
+        </li>
+      ))}
+    </ul>
+  </section>
 
+  <section class="section" id="outreach" aria-labelledby="outreach-heading">
+    <h2 id="outreach-heading">Conferences, Schools, and Outreach</h2>
+    <h3 class="subhead">Conferences, Schools, and Workshops</h3>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th style="width: 11rem;">Date</th>
+          <th>Program and Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date-col">Dec 2026</td>
+          <td><strong>Radio Astronomy Winter School (RAWS 2026)</strong>, IUCAA and NCRA-TIFR, Pune. Selected participant; radio astronomy fundamentals, interferometry, and observational techniques.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Oct 2026</td>
+          <td><strong>Testing Aspects of General Relativity-V (TAGR-V)</strong>. Research talks on gravitational-wave physics and strong-field tests of general relativity.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td><strong>Sagan Summer Workshop 2025</strong>, Online. Exoplanet science lectures and observational data-analysis sessions.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jul 2025</td>
+          <td><strong>UC Berkeley REYES STEM Programme</strong>, Online. Particle and nuclear physics modules, plus a wave-optics simulation project under Dr. Koustav Dey (Missouri S&amp;T).</td>
+        </tr>
+      </tbody>
+    </table>
 
-  </div>
+    <h3 class="subhead">Academic Outreach and Leadership</h3>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th style="width: 11rem;">Period</th>
+          <th>Role and Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date-col">Apr 2025 - Present</td>
+          <td><strong>Core Member, NAXATRA</strong> (Astronomy Club, IISER Berhampur). Organize campus telescope observation sessions and undergraduate astronomy outreach.</td>
+        </tr>
+        <tr>
+          <td class="date-col">Sep 2026</td>
+          <td><strong>Organizer, INVENIO 2026</strong> (Annual Science Fest, IISER Berhampur). Coordinated guest talks, Remote Sensing workshop, and panel logistics.</td>
+        </tr>
+        <tr>
+          <td class="date-col">2026</td>
+          <td><strong>Campus Coordinator, Mimamsa 2026</strong>. Represented IISER Berhampur in the national-level science competition (Top 20 nationwide).</td>
+        </tr>
+        <tr>
+          <td class="date-col">Jan 2025 - Oct 2026</td>
+          <td><strong>Coordinator, Pixophiles</strong> (Photography Club, IISER Berhampur). Coordinated activities and initiatives of the institute photography club.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 </BaseLayout>
 
 <style>
-  .page-header {
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-8);
+  .subhead {
+    margin-top: 1.65rem;
+    margin-bottom: 0.65rem;
   }
-
-  .page-meta-strip {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
-  }
-
-  .page-title {
-    font-size: var(--text-h1);
-    line-height: var(--leading-tight);
-    margin-bottom: var(--space-3);
-  }
-
-  .page-subtitle {
-    font-size: var(--text-lead);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .research-partition {
-    padding: var(--space-8) 0;
-  }
-
-  .partition-header {
-    margin-bottom: var(--space-6);
-  }
-
-  .partition-title {
-    font-size: var(--text-h2);
-    line-height: var(--leading-snug);
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-2);
-  }
-
-  .partition-desc {
-    font-size: var(--text-base);
-    line-height: 1.6;
-    margin: 0;
-    max-width: var(--reading-measure);
-  }
-
-  .research-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .research-card {
-    padding: var(--space-6);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    transition: border-color var(--transition-fast), transform var(--transition-fast);
-  }
-
-  .research-card:hover {
-    border-color: var(--border-hover);
-  }
-
-  .card-masthead {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: var(--space-3);
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .card-tags {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-  }
-
-  .research-code {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-  }
-
-  .research-role {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    letter-spacing: 0.05em;
-  }
-
-  .research-period {
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-  }
-
-  .research-title {
-    font-size: 1.35rem;
-    line-height: var(--leading-snug);
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-3);
-    color: var(--text-primary);
-  }
-
-  .mentor-badge {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    align-items: center;
-    margin-bottom: var(--space-4);
-    padding: var(--space-2) var(--space-3);
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-  }
-
-  .research-abstract {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: var(--space-5);
-  }
-
-  /* 3-Part Architecture Triad */
-  .research-triad-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin-bottom: var(--space-5);
-    padding: var(--space-4);
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-  }
-
-  .triad-cell {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .triad-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--accent-primary);
-    font-weight: 600;
-  }
-
-  .triad-text {
-    font-size: 0.84rem;
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .outcome-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .outcome-chip {
-    font-family: var(--font-mono);
-    font-size: 0.70rem;
-    padding: 2px 7px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 2px;
-    color: var(--text-primary);
-  }
-
-  /* Math Callout Plate */
-  .math-callout-plate {
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: var(--space-4);
-    margin-bottom: var(--space-4);
-  }
-
-  .math-callout-plate .meta-index {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
-    display: block;
-    margin-bottom: var(--space-2);
-  }
-
-  .eq-wrap {
-    overflow-x: auto;
-    padding: var(--space-2) 0;
-  }
-
-  .formula-caption {
-    font-size: 0.72rem;
-    margin-top: var(--space-2);
-  }
-
-  /* Expandable Methodology Drawer */
-  .methodology-drawer {
-    margin-bottom: var(--space-4);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .drawer-trigger {
-    padding: var(--space-3) var(--space-4);
-    background: var(--bg-surface);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    user-select: none;
-    transition: color var(--transition-fast), background var(--transition-fast);
-  }
-
-  .drawer-trigger:hover {
-    color: var(--text-primary);
-    background: var(--bg-surface-elevated);
-  }
-
-  .drawer-trigger::-webkit-details-marker {
-    display: none;
-  }
-
-  .methodology-drawer[open] .drawer-icon {
-    transform: rotate(45deg);
-  }
-
-  .drawer-icon {
-    font-size: 1.1rem;
-    line-height: 1;
-    transition: transform var(--transition-fast);
-  }
-
-  .drawer-content {
-    padding: var(--space-4);
-    background: var(--bg-surface-sunken);
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .methodology-list {
-    margin: 0;
-    padding-left: var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  /* Tools Cluster */
-  .tools-cluster {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    padding-top: var(--space-4);
-  }
-
-  .tool-tag {
-    font-size: 0.72rem;
-    padding: 3px 8px;
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    letter-spacing: 0.04em;
-  }
-
-  @media (max-width: 900px) {
-    .research-triad-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-    }
-  }
-
-  /* Quantitative Summary Strip */
-  .quant-summary-strip {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-    padding: var(--space-4);
-    background: var(--bg-surface-sunken);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    margin: var(--space-4) 0;
-  }
-
-  .quant-stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 3px;
-  }
-
-  .stat-num {
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .stat-label {
-    font-size: 0.68rem;
-    color: var(--text-tertiary);
-    line-height: 1.25;
-  }
-
-  @media (max-width: 860px) {
-    .quant-summary-strip {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .quant-summary-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-  }
-
 </style>

@@ -1,18 +1,15 @@
 ---
-title: "Optical Pupil Scaling & Zernike Wavefront Analyzer"
+title: "Optical Pupil Scaling and Zernike Wavefront Analyzer"
 codeName: "ZERNIKE-OPT"
 subtitle: "Modal Aberration Decomposition, Cross-Coupling Matrix Inversion & 2D Phase Topography"
-period: "Summer 2025"
+period: "May 2025 - Jul 2025"
 category: "Computational Optics"
 primaryLanguage: "MATLAB"
 techStack: ["MATLAB", "Numerical Linear Algebra", "Fourier Optics", "Wavefront Reconstruction"]
-leadMetrics: "36 Zernike Modes · Strehl S ≈ exp(-σ²) · Modal cross-coupling up to n = 10"
-featured: true
-hasSimulation: true
-simulationType: "zernike"
-repoUrl: "https://github.com/SoumitraPharikal"
-docsUrl: "https://github.com/SoumitraPharikal"
-order: 3
+leadMetrics: "36 Zernike Modes, Strehl S ≈ exp(-σ²), Modal cross-coupling up to n = 10"
+featured: false
+order: 7
+summary: "Modeled Zernike polynomial behavior under pupil resizing in MATLAB to quantify wavefront errors and optical path distortions across dynamic aperture geometries for ophthalmic diagnostics and microscopic imaging."
 ---
 
 ## 01. Overview

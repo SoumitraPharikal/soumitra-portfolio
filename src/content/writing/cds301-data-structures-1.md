@@ -1,11 +1,11 @@
 ---
-title: "Architecture & Operations of Computing Systems (CDS307)"
-courseCode: "CDS307"
-subject: "Computing Architecture & System Operations"
-date: "Autumn 2026 · Semester V"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+title: "Programming and Data Structures I (CDS301)"
+courseCode: "CDS301"
+subject: "Memory Models, Data Structures, and Algorithms"
+date: "Autumn 2026, Semester V"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 38
+status: "in-preparation"
 topicsCovered:
   - "Low-level memory hierarchy, pointer arithmetic, stack frames, and heap allocation in C"
   - "Linear and hierarchical data structures: linked lists, ring buffers, AVL trees, and binary heaps"
@@ -41,5 +41,5 @@ Height balance invariant ensures $|h(T_{\text{left}}) - h(T_{\text{right}})| \le
 ---
 
 ## Download & Resource Access
-- **Download PDF Compendium:** Available upon academic request.
+- **Status:** Notes in preparation.
 - **Reference Code Repository:** C and Python benchmark scripts available on GitHub.

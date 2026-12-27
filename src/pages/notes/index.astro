@@ -1,0 +1,88 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+
+const notesWithStatus = notes.map((entry) => {
+  const rel = entry.data.pdfPath?.replace(/^\/+/, '');
+  const hasPdf =
+    entry.data.status === 'available' &&
+    Boolean(rel) &&
+    fs.existsSync(path.resolve('public', rel as string));
+  return { entry, hasPdf };
+});
+
+const available = notesWithStatus.filter((n) => n.hasPdf);
+const inPreparation = notesWithStatus.filter((n) => !n.hasPdf);
+---
+
+<BaseLayout
+  title="Course Notes | Soumitra Pharikal"
+  description="Typeset LaTeX course compendiums and study notes in physics and computer science at IISER Berhampur."
+>
+  <h1>Course Notes</h1>
+  <p class="muted">
+    Standalone LaTeX compendiums written alongside undergraduate coursework in the Department of Physical Sciences at IISER Berhampur.
+  </p>
+
+  <section class="section" aria-labelledby="available-heading">
+    <h2 id="available-heading">Available PDF Compendiums</h2>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th style="width: 6.5rem;">Code</th>
+          <th>Course and Subject</th>
+          <th style="width: 5.5rem;">Pages</th>
+          <th style="width: 9rem;">Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        {available.map(({ entry }) => (
+          <tr>
+            <td class="date-col">{entry.data.courseCode}</td>
+            <td>
+              <a href={`/notes/${entry.id}/`}><strong>{entry.data.title}</strong></a>
+              <br />
+              <span class="muted">{entry.data.subject}</span>
+            </td>
+            <td class="date-col">{entry.data.pageCount ?? '-'}</td>
+            <td>
+              <a href={entry.data.pdfPath} download>[PDF]</a>
+              {' '}
+              <a href={`/notes/${entry.id}/`}>[Details]</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="prep-heading">
+    <h2 id="prep-heading">Notes in Preparation</h2>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th style="width: 6.5rem;">Code</th>
+          <th>Course and Subject</th>
+          <th style="width: 11rem;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {inPreparation.map(({ entry }) => (
+          <tr>
+            <td class="date-col">{entry.data.courseCode}</td>
+            <td>
+              <a href={`/notes/${entry.id}/`}><strong>{entry.data.title}</strong></a>
+              <br />
+              <span class="muted">{entry.data.subject}</span>
+            </td>
+            <td class="muted">Notes in preparation</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>

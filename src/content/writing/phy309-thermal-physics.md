@@ -2,10 +2,10 @@
 title: "Thermal Physics (PHY309)"
 courseCode: "PHY309"
 subject: "Thermodynamics & Kinetic Theory"
-date: "Autumn 2026 · Semester V"
-typesetEngine: "XeLaTeX · LuaLaTeX · tcolorbox · TikZ"
-pdfPath: "/Soumitra_Pharikal_CV.pdf"
+date: "Autumn 2026, Semester V"
+typesetEngine: "XeLaTeX, LuaLaTeX, tcolorbox, TikZ"
 pageCount: 36
+status: "in-preparation"
 topicsCovered:
   - "Laws of thermodynamics, exact Pfaffian differentials, and Carnot efficiency bounds"
   - "Thermodynamic potentials (U, H, F, G), Legendre transforms, and Maxwell relations"
@@ -44,5 +44,5 @@ $$\mu_{JT} = \frac{1}{C_p} \left[ T \left(\frac{\partial V}{\partial T}\right)_P
 ---
 
 ## Download & Resource Access
-- **Download PDF Compendium:** Available upon institutional request.
+- **Status:** Notes in preparation.
 - **Typesetting System:** Custom XeLaTeX with PGFPlots thermodynamic phase diagrams.
